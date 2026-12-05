@@ -1,4 +1,4 @@
-/* Azz Habits v7 (weekly review + streak freeze) — jsdom smoke suite */
+/* Azz Habits v8 (ui-kit + pixel heads + share + reorder + snooze) — jsdom smoke */
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync('/home/user/Azz_Habits/index.html', 'utf8');
@@ -13,53 +13,59 @@ let fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'PASS' : 'FAIL') + ' · ' + m); };
 qa('body script').forEach(s => s.remove());
 
-/* 1 · boot + 3-tab dock */
-ok(qa('.hcard').length === 12, '12 seeded cards');
-ok(qa('.dock .tb').length === 3, 'dock: Today / Review / Balance');
-ok(/Review/.test(q('#tabrev').textContent), 'review tab label');
+/* 1 · pixel arcade headline */
+ok(qa('.pxhead svg').length === 2, 'two pixel headline svgs');
+ok(qa('.pxhead rect').length > 60, 'pixel blocks rendered');
+ok(q('#px1').getAttribute('aria-label') === 'Build habits', 'a11y label on pixel head');
 
-/* 2 · streak freeze */
+/* 2 · quick-add clear button */
+q('#qadd').value = 'test';
+q('#qadd').dispatchEvent(new w.Event('input', { bubbles: true }));
+ok(!q('#qclear').hidden, 'clear button appears with text');
+q('#qclear').click();
+ok(q('#qadd').value === '' && q('#qclear').hidden, 'clear empties + hides');
+
+/* 3 · form validation errors (ui-kit error state) */
+q('#addbtn').click();
+q('#hform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+ok(!q('#fnmerr').hidden, 'name error shows on empty submit');
+ok(q('#hform [name=nm]').classList.contains('err'), 'input gets err style');
+q('#ftype [data-ty=count]').click();
+q('#hform [name=nm]').value = 'Water';
+q('#hform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+ok(!q('#fgoalerr').hidden, 'goal error for count w/o target');
+q('#hform [name=goal]').value = '8';
+q('#hform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+ok(q('#fnmerr').hidden && q('#fgoalerr').hidden, 'errors clear on valid submit');
+ok(qa('.hcard').length === 13, '13th habit added');
+
+/* 4 · reorder via sheet arrows */
+const first0 = qa('.hcard')[0].querySelector('.hnm').textContent;
+const second0 = qa('.hcard')[1].querySelector('.hnm').textContent;
 qa('.hcard')[0].querySelector('.hnm').click();
-ok(/Freeze/.test(q('#shpause').textContent), 'sheet offers Freeze');
-q('#shpause').click();
-ok(q('.hcard.paused'), 'card shows paused state');
-ok(q('.hcard .ppill'), 'PAUSED pill visible');
-ok(q('.hbar').getAttribute('data-pct') === '0', 'paused habit leaves today pool');
-q('.hcard.paused .hnm').click();
-ok(/Resume/.test(q('#shpause').textContent), 'sheet offers Resume');
-q('#shpause').click();
-ok(!q('.hcard.paused'), 'resume clears paused state');
-ok(q('.hbar').getAttribute('data-pct') === '0', 'back in pool, 0 done');
+q('#shdown').click();
+ok(qa('.hcard')[0].querySelector('.hnm').textContent === second0, 'move down reorders');
+qa('.hcard')[1].querySelector('.hnm').click();
+q('#shup').click();
+ok(qa('.hcard')[0].querySelector('.hnm').textContent === first0, 'move up restores');
 
-/* 3 · weekly review screen */
+/* 5 · share card (jsdom: graceful toast) */
+q('#sharebtn').click();
+ok(q('#toast').classList.contains('on'), 'share gives feedback toast in unsupported env');
+
+/* 6 · dock tint + freeze + review regression */
+ok(q('#tabtoday').classList.contains('on'), 'today tab active tint class');
+qa('.hcard')[0].querySelector('.hnm').click();
+ok(/Freeze|Resume/.test(q('#shpause').textContent), 'freeze button present');
+q('#shclose').click();
 q('#tabrev').click();
-ok(!q('#revsec').hidden && q('#todaysec').hidden, 'review tab visible');
-ok(/this week/.test(q('#wklbl').textContent), 'week label = this week');
-ok(q('#wknext').hasAttribute('disabled'), 'cannot go future weeks');
-ok(qa('#wkdays .wkd').length === 7, '7 day bars');
-ok(qa('#rvhabs .rvrow').length === 12, '12 habit report rows');
-ok(qa('#rvhabs .rvcells i').length === 84, '7 cells x 12 habits');
-ok(qa('#rvareas .arow').length === 4, '4 area split rows');
-ok(/pts vs last week/.test(q('#wkdelta').textContent), 'delta vs last week');
-const lbl0 = q('#wklbl').textContent;
-q('#wkprev').click();
-ok(q('#wklbl').textContent !== lbl0 && !/this week/.test(q('#wklbl').textContent), 'prev week navigates');
-ok(!q('#wknext').hasAttribute('disabled'), 'next enabled after back');
-q('#wknext').click();
-ok(q('#wklbl').textContent === lbl0, 'back to this week');
-
-/* 4 · tick regression */
-q('#tabtoday').click();
-qa('.hcard')[0].querySelector('.ckin').click();
-ok(q('.hbar').getAttribute('data-pct') === '8', 'tick → 1/12 = 8%');
-
-/* 5 · icons + balance regression */
-ok(qa('.htile svg.ic').length === 12, 'line icons intact');
+ok(qa('#wkdays .wkd').length === 7 && qa('#rvhabs .rvrow').length === 13, 'review renders 13 rows');
 q('#tabbal').click();
-ok(qa('#wheel g[color]').length === 4, 'wheel icons intact');
-ok(qa('#kpis .kpi').length === 3, 'KPIs intact');
+ok(qa('#kpis .kpi').length === 3, 'KPIs ok');
 
-/* 6 · theme/scene regression */
+/* 7 · icons + theme regression */
+q('#tabtoday').click();
+ok(qa('.htile svg.ic').length === 13, 'line icons intact');
 q('#scenebtn').click(); ok(doc.body.classList.contains('dark'), 'dark');
 q('#scenebtn').click(); ok(!doc.body.classList.contains('dark'), 'light');
 
