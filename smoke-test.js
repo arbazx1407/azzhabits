@@ -142,8 +142,71 @@ ok(qad('.bpop').length >= 1, 'badge unlock celebration fired');
 qd('#badgesbtn').click();
 ok(qad('.bcell.got').length >= 1 && qad('.bcell.lock').length >= 1, 'badges sheet reflects fresh unlocks (got + locked)');
 
+/* ================= E · v10 dashboard patterns ================= */
+/* greeting + week strip + schedule (ref R2) */
+ok(/Good morning|Good afternoon|Good evening|Night shift/.test(q('#greet').textContent), 'greeting line with time-of-day');
+ok(q('#greet').querySelector('b') !== null, 'greeting has emphasized motto');
+ok(qa('#wkstrip .wsd').length === 7, 'week strip has 7 day buttons');
+ok(qa('#wkstrip .wsd.tdy').length === 1, 'today outlined in week strip');
+ok(qa('#wkstrip .wsd.on').length === 1, 'one selected day in week strip');
+ok(qa('#schedrows .schrow').length >= 10, 'today schedule lists due habits');
+ok(qa('#schedrows .ck, #schedrows .cntwrap').length === qa('#schedrows .schrow').length, 'every today row is interactive');
+const todayRows = qa('#schedrows .schrow').length;
+const pastBtn = qa('#wkstrip .wsd').find(b => !b.classList.contains('tdy') && b.getAttribute('data-dsw') < new Date().toISOString().slice(0, 10));
+ok(!!pastBtn, 'a past day button exists');
+const pastDs = pastBtn.getAttribute('data-dsw');
+pastBtn.click();
+ok(qa('#wkstrip .wsd.on')[0].getAttribute('data-dsw') === pastDs, 'past day becomes selected');
+ok(qa('#schedrows .sst').length === todayRows || qa('#schedrows .sst').length >= 1, 'past day rows show status pills');
+ok(/MISSED|DONE|DUE/.test(q('#schedrows').textContent), 'status pill text present');
+ok(qa('#schedrows .ck').length === 0, 'past day rows are read-only');
+qa('#wkstrip .wsd.tdy')[0].click();
+ok(qa('#schedrows .ck, #schedrows .cntwrap').length >= 1, 'back to today restores controls');
+
+/* review: bento + donut + status pills (ref R1) */
+q('#tabrev').click();
+ok(qa('#bento .bnc').length === 3, 'three solid KPI bento cards');
+ok(/\d+\/\d+ checks/.test(q('#bento').textContent), 'bento shows value with denominator');
+ok(qa('#donutsvg circle').length >= 2, 'donut ring with segments');
+ok(/%/.test(q('#donutc').textContent), 'donut center percent');
+ok(qa('#dstats .dstat').length === 4, 'four stats under donut (due/done/missed/paused)');
+ok(qa('#rvhabs .rvrow .stpill').length === qa('#rvhabs .rvrow').length, 'every report row has status pill');
+ok(qa('#rvhabs .rvrow .ppillbar').length === qa('#rvhabs .rvrow').length, 'every report row has progress pill bar');
+ok(/BEHIND|REST|STEADY|ON TRACK|PAUSED/.test(q('#rvhabs').textContent), 'status pill labels present');
+
+/* balance: flagged area cards (ref R3 + R5) */
+q('#tabbal').click();
+ok(qa('#arearows .areagrid .acard').length === 4, 'area cards for seeded areas');
+ok(qa('#arearows .aflag').map(f => f.textContent).join(',') === '01,02,03,04', 'corner number flags 01-04');
+ok(qa('#arearows .acic').length === 4, 'circular icon tiles on area cards');
+ok(/strength/.test(q('#arearows').textContent), 'area card captions carry strength');
+
+/* streak roadmap stepper (ref R4) */
+q('#tabtoday').click();
+qa('#habs .hcard')[0].querySelector('.hnm').click();
+ok(qa('#shbody .rmstep').length === 6, 'roadmap has 6 milestone nodes');
+ok(qa('#shbody .rmlink').length === 5, 'dashed connectors between nodes');
+ok(qa('#shbody .rmstep.cur').length === 1, 'current milestone highlighted');
+ok(qa('#shbody .rmstep.hit').length === 0, 'no milestones hit at streak 0');
+q('#shclose').click();
+
+/* ================= F · roadmap with a live 5-day streak ================= */
+const log5 = {};
+for (let i = 0; i < 5; i++) {
+  const d = new Date(); d.setDate(d.getDate() - i);
+  log5[d.toISOString().slice(0, 10)] = { s1: 1 };
+}
+const E2 = mkdom({ habits: [H({ id: 's1', nm: 'Streaky', rem: '08:00' })], log: log5, cnt: {}, notif: {}, seeded: 1, onb: 1, badges: {} });
+const qe = E2.q, qae = E2.qa;
+ok(E2.errs.length === 0, 'no js errors on streak dom: ' + E2.errs.join(' | '));
+qae('#habs .hcard')[0].querySelector('.hnm').click();
+ok(qae('#shbody .rmstep.hit').length === 2, 'D1 + 3D hit at 5-day streak');
+ok(/7D/.test(qae('#shbody .rmstep.cur')[0].textContent), '7D is the current target');
+qe('#shclose').click();
+ok(qe('#sheet').hidden, 'streak sheet closes cleanly');
+
 console.log('---');
-const allErrs = A.errs.concat(B.errs, C.errs, D.errs);
+const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs);
 console.log('SMOKE FAILS:', fails.length ? fails : 'none');
 console.log('ERRORS:', allErrs.length ? allErrs : 'none');
 process.exit(fails.length || allErrs.length ? 1 : 0);

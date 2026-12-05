@@ -398,6 +398,75 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
 .esub{font:800 12px var(--f);color:var(--mut);text-align:center;margin:0 0 12px;line-height:1.5}
 .eact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .emptybox{padding:20px 14px 18px}
+/* ---- v10 dashboard patterns (design library R1-R5) ---- */
+.greet{font:900 10.5px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
+.greet b{color:var(--ink)}
+.wkstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 12px}
+.wsd{position:relative;border:var(--bw) solid var(--bdc);border-radius:11px;background:var(--card2);
+  padding:6px 0 8px;cursor:pointer;text-align:center;box-shadow:var(--sh3);overflow:hidden}
+.wsd span{display:block;font:800 8px var(--f);color:var(--mut);text-transform:uppercase}
+.wsd b{display:block;font:900 12.5px var(--f);color:var(--ink)}
+.wsd i{position:absolute;left:0;right:0;bottom:0;background:var(--sc,#14b8a6);opacity:.8;transition:height .4s}
+.wsd.on{background:var(--acc)}
+.wsd.on span,.wsd.on b{color:var(--acc-ink)}
+.wsd.tdy{outline:3px solid var(--ink);outline-offset:1px}
+.schrow{display:flex;align-items:center;gap:9px;border:var(--bw) solid var(--bdc);border-radius:12px;
+  background:var(--card2);padding:8px 10px;margin:0 0 7px;box-shadow:var(--sh3);animation:popIn .3s ease-out backwards}
+.schrow .tm{flex:none;min-width:56px;text-align:center;border:var(--bw) solid var(--bdc);border-radius:999px;
+  background:var(--tc,#eee);color:#111;font:900 9.5px var(--f);padding:4px 7px}
+.schrow .snm{flex:1;min-width:0;font:800 12px var(--f);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schrow.past{opacity:.62}
+.sst{flex:none;font:900 9px var(--f);border:2px solid var(--bdc);border-radius:999px;padding:3px 9px;letter-spacing:.04em}
+.sst.done{background:#14b8a6;color:#fff}
+.sst.miss{background:var(--card);color:var(--mut);border-style:dashed}
+.sst.wait{background:var(--acc);color:var(--acc-ink)}
+.schrow .ck{width:36px;height:36px}
+.schrow .cntwrap{gap:4px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 12px}
+.bnc{border:var(--bw) solid var(--bdc);border-radius:14px;padding:10px 10px 9px;box-shadow:var(--sh3);color:#111;background:var(--bc,#ffd91c)}
+.bnc .bni{width:30px;height:30px;border-radius:999px;border:var(--bw) solid var(--bdc);background:var(--card2);
+  display:grid;place-items:center;margin:0 0 7px}
+.bnc .bni svg{width:15px;height:15px}
+.bnc .bnl{font:900 8px var(--f);letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+.bnc .bnv{font:900 20px var(--f);letter-spacing:-.03em;line-height:1.1}
+.bnc .bnv small{font:900 10px var(--f);opacity:.7;letter-spacing:0}
+.donutwrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.donut{position:relative;width:172px;height:172px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .dc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .dc b{font:900 27px var(--f);letter-spacing:-.03em;color:var(--ink)}
+.donut .dc span{display:block;font:900 8.5px var(--f);letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:2px}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.dstat{text-align:center;border-top:var(--bw) solid var(--bdc);padding-top:6px}
+.dstat b{display:block;font:900 15px var(--f);color:var(--ink)}
+.dstat span{font:800 7.5px var(--f);color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.stpill{flex:none;font:900 8.5px var(--f);border:2px solid var(--bdc);border-radius:999px;padding:3px 8px;
+  background:var(--spc,var(--card));color:var(--spi,var(--ink));letter-spacing:.04em}
+.ppillbar{flex:none;width:58px;height:14px;border:2px solid var(--bdc);border-radius:999px;background:var(--card);overflow:hidden}
+.ppillbar i{display:block;height:100%;background:var(--hc,#047857);transition:width .5s}
+.areagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.acard{position:relative;border:var(--bw) solid var(--bdc);border-radius:14px;background:var(--card2);
+  padding:16px 10px 11px;box-shadow:var(--sh3);text-align:center;overflow:hidden;animation:popIn .3s ease-out backwards}
+.acard .aflag{position:absolute;top:0;left:0;background:var(--ac);color:#111;font:900 9px var(--f);
+  padding:3px 9px 4px 7px;border-bottom-right-radius:10px;border-right:var(--bw) solid var(--bdc);border-bottom:var(--bw) solid var(--bdc)}
+.acard .acic{width:46px;height:46px;margin:2px auto 7px;border-radius:999px;border:var(--bw) solid var(--bdc);
+  background:var(--ac);color:#111;display:grid;place-items:center}
+.acard .acic svg{width:22px;height:22px}
+.acard b{display:block;font:900 12px var(--f);color:var(--ink)}
+.acard .aul{width:34px;height:3px;border-radius:99px;background:var(--ac);margin:5px auto 6px}
+.acard span{display:block;font:800 9px var(--f);color:var(--mut);line-height:1.45}
+.roadmap{display:flex;align-items:flex-start;gap:4px;margin:0 0 12px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+.rmstep{flex:none;text-align:center}
+.rmstep .rc{width:38px;height:38px;margin:0 auto;border-radius:999px;border:var(--bw) solid var(--bdc);
+  background:var(--card2);color:var(--mut);display:grid;place-items:center}
+.rmstep .rc svg{width:17px;height:17px}
+.rmstep b{display:block;font:900 8.5px var(--f);color:var(--mut);margin-top:4px}
+.rmstep.hit .rc{background:var(--acc);color:var(--acc-ink)}
+.rmstep.cur .rc{background:var(--acc);color:var(--acc-ink);outline:3px solid var(--ink);outline-offset:2px;animation:hpop .6s ease-out}
+.rmstep.hit b,.rmstep.cur b{color:var(--ink)}
+.rmlink{flex:none;width:13px;border-top:3px dashed var(--line2);margin:18px 0 0;opacity:.65}
+.acard span .ic{width:10px;height:10px;vertical-align:-1px}
+@media (max-width:430px){.rvrow .ppillbar{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
@@ -443,6 +512,7 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
 
   <section id="todaysec">
     <div class="card coach" id="coach" hidden><span>Quick tour: tap a habit's name for its 365-day heatmap & stats · the yellow + adds habits · the Balance tab spins your life wheel.</span><button class="btn pri" id="coachok" type="button">Got it</button></div>
+    <div class="greet" id="greet"></div>
     <div class="pxhead" id="px1" role="heading" aria-level="1" aria-label="Build habits"></div>
     <div class="pxhead" id="px2" role="heading" aria-level="1" aria-label="Keep streaks"></div>
     <div class="dateline" id="dateline"></div>
@@ -458,6 +528,11 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
     <div class="hbar"><i id="hbarfg"></i></div>
     <div class="hstats" id="hstats"></div>
     <div class="perf" id="perf" hidden></div>
+    <section class="card" id="schedcard" style="padding:13px">
+      <div class="btitle"><span id="bt6"></span> Day schedule</div>
+      <div class="wkstrip" id="wkstrip" role="tablist" aria-label="Pick a day"></div>
+      <div id="schedrows"></div>
+    </section>
     <div class="seclbl" id="seclbl"></div>
     <div class="chips" id="chips"></div>
     <div id="habs"></div>
@@ -508,6 +583,7 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
   </section>
 
   <section id="revsec" hidden>
+    <div class="bento" id="bento"></div>
     <section class="card">
       <div class="wknav">
         <button class="wnb" id="wkprev" type="button" aria-label="Previous week">‹</button>
@@ -522,6 +598,16 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
         </div>
       </div>
       <div class="wkdays" id="wkdays"></div>
+    </section>
+    <section class="card">
+      <div class="btitle"><span id="bt7"></span> Overall progress</div>
+      <div class="donutwrap">
+        <div class="donut">
+          <svg id="donutsvg" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <div class="dc"><div><b id="donutc">0%</b><span>completed</span></div></div>
+        </div>
+        <div class="dstats" id="dstats"></div>
+      </div>
     </section>
     <section class="card">
       <div class="btitle"><span id="bt4"></span> Habit report</div>
@@ -944,6 +1030,7 @@ function schedLbl(h){
 }
 function render(){
   var now=new Date();
+  $("greet").innerHTML=greetLine();
   $("dateline").textContent=now.toLocaleDateString("en",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   var dt=dueToday(),dn=dt.filter(function(h){return doneOn(h,today());}).length;
   var pct=dt.length?dn/dt.length:0;
@@ -962,6 +1049,7 @@ function render(){
   var nl=chip==="arch"?S.habits.filter(function(h){return h.arch;}).length:chip==="done"?dn:chip==="off"?ac.filter(function(h){return !isDue(h,today());}).length:ac.length;
   $("seclbl").innerHTML=lbl+' · <b>'+nl+'</b>';
   renderChips();renderHabs();
+  if(TAB==="today")renderSched();
   if(TAB==="balance")renderBalance();
   if(TAB==="review")renderReview();
 }
@@ -1082,6 +1170,88 @@ function renderHabs(){
   box.appendChild(wrap);
 }
 
+/* ------- v10 greeting + day schedule (ref R2) ------- */
+var schedDay=null;
+function greetLine(){
+  var h=new Date().getHours(),g;
+  if(h>=5&&h<12)g="Good morning";
+  else if(h>=12&&h<17)g="Good afternoon";
+  else if(h>=17&&h<21)g="Good evening";
+  else g="Night shift";
+  return g+" · <b>let's keep the loops alive</b>";
+}
+function dayRate(ds){
+  var due=0,done=0;
+  activeHabits().forEach(function(h){if(isDue(h,ds)){due++;if(doneOn(h,ds))done++;}});
+  return {due:due,done:done,r:due?done/due:0};
+}
+function renderWeekStrip(){
+  if(!schedDay)schedDay=today();
+  var m=mondayOf(0),h="";
+  for(var i=0;i<7;i++){
+    var d=new Date(m);d.setDate(d.getDate()+i);var ds=iso(d);
+    var rr=dayRate(ds);
+    h+='<button class="wsd'+(ds===schedDay?" on":"")+(ds===today()?" tdy":"")+'" type="button" data-dsw="'+ds+'"'+
+      ' style="--sc:'+(rr.r>=1?"#14b8a6":rr.r>0?"#f59e0b":"var(--line)")+'" aria-label="'+
+      d.toLocaleDateString("en",{weekday:"long",day:"numeric",month:"short"})+'">'+
+      '<span>'+DOWL[d.getDay()].slice(0,2)+'</span><b>'+d.getDate()+'</b>'+
+      '<i style="height:'+Math.round(rr.r*46)+'%"></i></button>';
+  }
+  $("wkstrip").innerHTML=h;
+}
+function renderSched(){
+  renderWeekStrip();
+  var ds=schedDay||today(),isT=ds===today();
+  var list=activeHabits().filter(function(h){return isDue(h,ds);});
+  list.sort(function(a,b){return (a.rem||"99:99").localeCompare(b.rem||"99:99");});
+  var box=$("schedrows");
+  if(!list.length){
+    box.innerHTML='<div class="empty">'+(isT?"Nothing scheduled today — add a habit or enjoy the space.":"No habits scheduled on this day.")+'</div>';
+    return;
+  }
+  var nowM=new Date().getHours()*60+new Date().getMinutes();
+  var wrap=document.createElement("div");
+  list.forEach(function(hh,ix){
+    var ar=areaOf(hh),v=valOf(hh,ds),d=v>=1;
+    var past=isT&&hh.rem&&(parseInt(hh.rem.slice(0,2),10)*60+parseInt(hh.rem.slice(3,5))<nowM);
+    var el=document.createElement("div");
+    el.className="schrow"+(past&&!d?" past":"");
+    el.style.setProperty("--tc",ar.c);
+    el.style.animationDelay=(ix*22)+"ms";
+    el.setAttribute("data-hid",hh.id);
+    var right;
+    if(isT){
+      if(hh.type==="count"){
+        var cn=(S.cnt[ds]&&S.cnt[ds][hh.id])||0;
+        right='<div class="cntwrap"><button type="button" data-act="minus" aria-label="Minus">−</button>'+
+          '<span class="cn">'+cn+'/'+hh.goal+(hh.unit?" "+esc(hh.unit):"")+'</span>'+
+          '<button type="button" data-act="plus" aria-label="Plus">+1</button></div>';
+      }else{
+        right='<button class="ck'+(d?" on":"")+'" type="button" data-act="tick" aria-label="Toggle">'+IC.check+'</button>';
+      }
+    }else{
+      right='<span class="sst '+(d?"done":ds<today()?"miss":"wait")+'">'+(d?"DONE":ds<today()?"MISSED":"DUE")+'</span>';
+    }
+    el.innerHTML='<span class="tm">'+(hh.rem?fmt12(hh.rem):"ANY")+'</span>'+
+      '<span class="snm" data-act="open">'+esc(hh.nm)+'</span>'+right;
+    if(isT)bindCommon(el,hh);
+    wrap.appendChild(el);
+  });
+  box.innerHTML="";box.appendChild(wrap);
+}
+function roadmapHTML(sk){
+  var steps=[[1,"D1","spark"],[3,"3D","flame"],[7,"7D","medal"],[30,"30D","medal"],[100,"100D","star"],[365,"1Y","flame"]];
+  var seen=false,h='<div class="roadmap" aria-label="Streak roadmap">';
+  steps.forEach(function(st,i){
+    var hit=sk>=st[0],cur=!hit&&!seen;
+    if(cur)seen=true;
+    var ic=st[2]==="medal"?IC.medal:iconSVG(st[2]);
+    h+=(i?'<span class="rmlink"></span>':'')+
+      '<div class="rmstep'+(hit?" hit":cur?" cur":"")+'"><span class="rc">'+ic+'</span><b>'+st[1]+'</b></div>';
+  });
+  return h+"</div>";
+}
+
 /* ------- render: balance ------- */
 function renderBalance(){
   var ac=activeHabits();
@@ -1143,19 +1313,19 @@ function renderBalance(){
     '<div class="kpi"><b>'+checks+'</b><span>total check-ins</span></div>'+
     '<div class="kpi"><b>'+perf+'</b><span>perfect days · 90d</span></div>';
   var t7=rateBetween(dayShift(6),today()),p7=rateBetween(dayShift(13),dayShift(7));
-  var rows="";
+  var rows="",ai2=0;
   AREAS.forEach(function(a){
     var stt=stats[a.id];
     if(!stt.n)return;
+    ai2++;
     var v=Math.round(stt.s/stt.n*100);
     var tr=t7>p7+.02?'<span class="trendup">▲</span>':t7<p7-.02?'<span class="trenddn">▼</span>':'<span class="trendfl">•</span>';
-    rows+='<div class="arow" style="--ac:'+a.c+'" data-area="'+a.id+'">'+
-      '<span class="atile">'+iconSVG(a.ico)+'</span>'+
-      '<div class="amid"><div class="anm">'+a.n+'</div>'+
-      '<div class="asub">'+stt.n+' habit'+(stt.n>1?"s":"")+' · '+stt.done+' done · '+iconSVG("flame")+stt.bs+'</div></div>'+
-      '<div class="apct"><b>'+v+'%</b><span>'+tr+' strength</span></div></div>';
+    rows+='<div class="acard" style="--ac:'+a.c+';animation-delay:'+(ai2*30)+'ms" data-area="'+a.id+'">'+
+      '<i class="aflag">'+("0"+ai2).slice(-2)+'</i>'+
+      '<span class="acic">'+iconSVG(a.ico)+'</span><b>'+a.n+'</b><i class="aul"></i>'+
+      '<span>'+v+'% strength '+tr+' · '+stt.n+' habit'+(stt.n>1?"s":"")+'<br>'+stt.done+' done · best '+iconSVG("flame")+stt.bs+'</span></div>';
   });
-  $("arearows").innerHTML=rows||'<div class="empty">No active habits yet.</div>';
+  $("arearows").innerHTML=rows?'<div class="areagrid">'+rows+'</div>':'<div class="empty">No active habits yet.</div>';
 }
 
 /* ------- weekly review ------- */
@@ -1187,6 +1357,46 @@ function renderReview(){
     bars+='<div class="wkd'+(now?" now":"")+'"><div class="b"><i style="height:'+Math.round(pc*100)+'%"></i></div><span>'+DOWL[d.getDay()].slice(0,2)+'</span></div>';
   }
   $("wkdays").innerHTML=bars;
+  /* v10 bento KPIs + overall donut (ref R1) */
+  var dueW=0,doneW=0,missW=0,remW=0;
+  for(var iw=0;iw<7;iw++){
+    var dw=new Date(m);dw.setDate(dw.getDate()+iw);var dsw=iso(dw);
+    var ddue=0,ddone=0;
+    activeHabits().forEach(function(h){if(isDue(h,dsw)){ddue++;if(doneOn(h,dsw))ddone++;}});
+    dueW+=ddue;doneW+=ddone;
+    if(dsw<=today())missW+=ddue-ddone;else remW+=ddue;
+  }
+  var pzW=activeHabits().filter(function(h){return isPausedNow(h);}).length;
+  var fire=activeHabits().filter(function(h){return streak(h)>=3;}).length;
+  var c30=0,d30=0;
+  for(var i30=0;i30<30;i30++){
+    var ds30=dayShift(i30);
+    activeHabits().forEach(function(h){if(dueOn(h,ds30)){d30++;c30+=Math.min(1,valOf(h,ds30));}});
+  }
+  $("bento").innerHTML=
+    '<div class="bnc" style="--bc:#8b9cf6"><span class="bni">'+iconSVG("clip")+'</span><div class="bnl">This week</div>'+
+    '<div class="bnv">'+doneW+'<small>/'+dueW+' checks</small></div></div>'+
+    '<div class="bnc" style="--bc:var(--acc)"><span class="bni">'+iconSVG("flame")+'</span><div class="bnl">On fire</div>'+
+    '<div class="bnv">'+fire+'<small> streaks 3d+</small></div></div>'+
+    '<div class="bnc" style="--bc:#34d399"><span class="bni">'+IC.check+'</span><div class="bnl">30-day rate</div>'+
+    '<div class="bnv">'+(d30?Math.round(c30/d30*100):0)+'<small>% of '+d30+'</small></div></div>';
+  var CIRC=2*Math.PI*44,off=0,dsg="";
+  dsg+='<circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="13"/>';
+  [["#14b8a6",doneW],["#f04a78",missW],["var(--acc)",remW]].forEach(function(sg){
+    var tot=dueW;if(!tot||!sg[1])return;
+    var len=CIRC*sg[1]/tot;
+    dsg+='<circle cx="60" cy="60" r="44" fill="none" stroke="'+sg[0]+'" stroke-width="13"'+
+      ' stroke-dasharray="'+Math.max(0,len-2.5).toFixed(1)+' '+(CIRC-len+2.5).toFixed(1)+'"'+
+      ' stroke-dashoffset="'+(-off).toFixed(1)+'"/>';
+    off+=len;
+  });
+  $("donutsvg").innerHTML=dsg;
+  $("donutc").textContent=Math.round(r*100)+"%";
+  $("dstats").innerHTML=
+    '<div class="dstat"><b>'+dueW+'</b><span>due</span></div>'+
+    '<div class="dstat"><b>'+doneW+'</b><span>done</span></div>'+
+    '<div class="dstat"><b>'+missW+'</b><span>missed</span></div>'+
+    '<div class="dstat"><b>'+pzW+'</b><span>paused</span></div>';
   var rows="";
   activeHabits().forEach(function(h){
     var due=0,sc=0,cells="";
@@ -1199,9 +1409,15 @@ function renderReview(){
       else if(isDue(h,ds2)){cls="m";due++;}
       cells+='<i class="'+cls+'"></i>';
     }
+    var pctv=due?Math.round(sc/due*100):0;
+    var stt2=isPausedNow(h)?["PAUSED","#a855f7","#fff"]:pctv>=80?["ON TRACK","#14b8a6","#fff"]:
+      pctv>=50?["STEADY","#ffd91c","#111"]:due?["BEHIND","#f04a78","#fff"]:["REST","var(--card2)","var(--mut)"];
     rows+='<div class="rvrow" style="--hc:'+h.col+'"><span class="ric">'+iconSVG(h.ico)+'</span>'+
-      '<span class="rnm">'+esc(h.nm)+(isPausedNow(h)?' <span class="ppill">PAUSED</span>':'')+'</span>'+
-      '<span class="rvcells">'+cells+'</span><span class="rvpct">'+(due?Math.round(sc/due*100):0)+'%</span></div>';
+      '<span class="rnm">'+esc(h.nm)+'</span>'+
+      '<span class="rvcells">'+cells+'</span>'+
+      '<span class="stpill" style="--spc:'+stt2[1]+';--spi:'+stt2[2]+'">'+stt2[0]+'</span>'+
+      '<span class="ppillbar"><i style="width:'+pctv+'%"></i></span>'+
+      '<span class="rvpct">'+pctv+'%</span></div>';
   });
   $("rvhabs").innerHTML=rows||'<div class="empty">No active habits.</div>';
   var areas="";
@@ -1275,6 +1491,7 @@ function openSheet(h){
     '<div class="shs"><b>'+bs+'</b><span>best</span></div>'+
     '<div class="shs"><b>'+tc+'</b><span>'+(h.type==="count"?(h.unit||"total"):"checks")+'</span></div></div>'+
     '<div style="margin:-6px 0 12px;font:800 11px var(--f);color:var(--mut)">Area: '+iconSVG(ar.ico)+' '+ar.n+'</div>';
+  html+='<div class="flbl">Streak roadmap</div>'+roadmapHTML(sk);
   html+='<div class="hmwrap"><div class="hm" style="--hc:'+h.col+'">';
   var start=new Date();start.setDate(start.getDate()-364);
   while(start.getDay()!==0)start.setDate(start.getDate()-1);
@@ -1896,6 +2113,12 @@ $("tabrev").innerHTML=IC.clip+" Review";
 $("tabbal").innerHTML=IC.pie+" Balance";
 $("bt4").innerHTML=iconSVG("clip");
 $("bt5").innerHTML=iconSVG("pie2");
+$("bt6").innerHTML=iconSVG("clock");
+$("bt7").innerHTML=iconSVG("target");
+$("wkstrip").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-dsw]"):null;if(!b)return;
+  schedDay=b.getAttribute("data-dsw");blip(700,.04);renderSched();
+});
 $("px1").innerHTML=pxSVG("BUILD HABITS.");
 $("px2").innerHTML=pxSVG("KEEP STREAKS.");
 $("qclear").innerHTML=IC.x;

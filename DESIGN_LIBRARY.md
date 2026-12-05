@@ -1,0 +1,46 @@
+# DESIGN LIBRARY — learned from Pinterest refs (user-supplied)
+Codified pattern vocabulary for Azz Habits + any future Arena work.
+Refs live in /home/user/uploads/ (Screenshot_2026-12-05-22-*). Neo-brutal base: thick dark borders, hard offset shadows, saturated solid fills, 900-weight type, pill controls.
+
+## R1 · PM dashboard (22-15-06) — "solid KPI bento + status table + segment donut"
+- **KPI bento row**: 3 solid-color cards (blue / yellow / green), each = circular icon badge (bordered, light fill) + tiny uppercase label + HUGE value with small "/ denominator" (95 /100, 1022 /1300 Hrs, 101 /120). Denominators make numbers meaningful.
+- **Status pills**: Complete=teal, Delayed=violet-blue, On going=yellow — bordered pills inside table rows; **progress pill** = bordered rounded bar with inner fill, same row.
+- **Table card**: white card, muted header row, avatar circles for PM/assignee (+stacked "+4"), link column, importance pills (Low/Medium).
+- **Overall Progress card**: multi-segment donut ring (yellow/teal/blue arcs, thick, gaps between), center = giant "72% Completed"; BELOW donut a 4-stat row (Total / Completed / Delayed / On going) separated by top borders. Small "All ▾" filter pill at card corner.
+- **Pill tab bar** (Overview/Tasks/…): active = white pill w/ shadow among muted pills; coral action button + avatar at right.
+- Used in v10: `#bento` (Review top), `#donutsvg`+`#dstats` (Review overall card), `.stpill`+`.ppillbar` in habit report rows.
+
+## R2 · D-TASKS pastel dashboard (22-14-58) — "greeting + big-number stat cards + week strip + time-bar schedule"
+- Mint/aqua framed shell, left icon sidebar (active icon = white bordered card), search pill top.
+- **Greeting line**: "HI, JOSH, LET'S BE PRODUCTIVE TODAY" + meta row (ID / joining / role / performance %) in tiny labels.
+- **Stat cards**: solid pastel tiles, icon square + GIANT number (10 / 05 / 08) + label + "+20% more this week" + hand-drawn sparkline wave.
+- **Assets rows**: bordered card, per-row icon tile + count + "Shared With:" avatar stack + "2 more" chip.
+- **Updates table** on salmon card w/ dropdown + Add button.
+- **Daily schedules**: aqua card, week strip MON–SUN w/ date numbers, active day = lifted white card; below = time-range bars (9AM-10AM pink, 12PM-2PM blue) with titles.
+- Used in v10: `#greet`, `#wkstrip` (7 day buttons w/ completion fill + today outline + selected lift), `#schedrows` (time-chip rows colored by area, past dimmed, today interactive).
+
+## R3 · GitHub repo cards (22-12-36) — "numbered corner flag + colored border card"
+- White card, **folded corner flag top-left** with 2-digit number (01…12), flag color = card border color = underline color under title.
+- Center logo, bold title, short colored underline, 2-3 line description, 3-col grid.
+- Use: numbered/flagged cards for collections (badges, areas, presets). v10 uses flag+circle-icon hybrid on Balance area cards (`.acard .aflag`).
+
+## R4 · Git commands poster (22-12-27) — "category panels + roadmap stepper"
+- Dark bg, 8 panels each: **numbered circle + title + icon**, monospace command list, bottom icon+caption; panel border/color per category.
+- **GIT ROADMAP**: horizontal stepper of 7 circular icon nodes joined by dashed arrows, numbered captions (Learn→Practice→Branch→Collaborate→Debug→Deploy→Contribute).
+- Use: milestone/progression steppers. v10: habit sheet **streak roadmap** (D1→3D→7D→30D→100D→1Y; hit=filled, current=outline pulse, dashed connectors).
+
+## R5 · AI tools icon grid (22-09-06) — "circular icon tile + name + one-line caption"
+- 4-col grid on dark; each = big CIRCLE tile w/ logo, bold name, tiny description line. Circle tiles read friendlier than squares for identity/icons.
+- Use: any catalog grid (areas, presets, badges alt view). v10: area cards use circular icon tiles.
+
+## Cross-cutting rules I now follow
+1. Numbers get denominators or deltas (95/100, +20% wk) — never naked stats.
+2. Every table row carries a STATUS PILL + micro progress bar, color-coded by state (done/ongoing/late/paused).
+3. Donut/ring = overall %; put the % INSIDE and a 4-stat legend BELOW.
+4. Week strip doubles as date picker + completion sparkline (fill height = rate).
+5. Time-based rows: time chip left, color = owner/area, past = dimmed, now = divider.
+6. Corner number flags for ordered collections; dashed-arrow steppers for journeys.
+7. Greeting + meta line humanizes dashboards; uppercase micro-labels, sentence-case values.
+8. Solid saturated cards for KPIs, white/cards for lists; keep borders+shadows consistent.
+9. Avatar stacks w/ +N for shared/ownership; importance = Low/Medium/High pills.
+10. Reduced-motion + a11y labels still mandatory on every animated piece (Azz Habits rule).
