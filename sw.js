@@ -1,5 +1,5 @@
 /* Azz Habits offline service worker */
-var C = "azzhabits-v5";
+var C = "azzhabits-v6";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(C).then(function (c) {
     return c.addAll(["./", "index.html", "manifest.webmanifest", "icon-192.png"]);

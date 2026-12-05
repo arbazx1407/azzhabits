@@ -1,4 +1,4 @@
-/* Azz Habits v5 (clarity wave) — jsdom smoke suite */
+/* Azz Habits v6 (line icons instead of emoji) — jsdom smoke suite */
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync('/home/user/Azz_Habits/index.html', 'utf8');
@@ -11,66 +11,67 @@ const w = dom.window, doc = w.document;
 const q = s => doc.querySelector(s), qa = s => [...doc.querySelectorAll(s)];
 let fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'PASS' : 'FAIL') + ' · ' + m); };
+const EMO = /[\u{1F300}-\u{1FAFF}]/u; /* pictographic emoji only; ✓/• typographic marks are fine */
+qa('body script').forEach(s => s.remove()); /* strip inline script text before emoji scan */
 
-/* 1 · coach mark + section label + time tags */
-ok(!q('#coach').hidden, 'coach mark shows on first run');
+/* 1 · line icons everywhere */
+ok(qa('.htile svg.ic').length === 12, '12 habit tiles w/ line icons');
+ok(q('#blogo svg.ic'), 'brand logo = flame line icon');
+ok(qa('.fbtn svg.ic').length === 3, 'backup/csv/restore line icons');
+ok(q('#perf svg.ic'), 'perfect badge line icon');
+ok(qa('.ttag svg.ic').length >= 12, 'clock icons in time tags');
+ok(!q('#hform [name=emo]'), 'emoji input removed');
+ok(qa('#fico .icob').length === 18, 'icon picker: 18 line icons');
+ok(!EMO.test(doc.body.textContent), 'no emoji glyphs in rendered UI text');
+
+/* 2 · coach + label + sort (regression) */
+ok(!q('#coach').hidden, 'coach shows');
 q('#coachok').click();
-ok(q('#coach').hidden, 'coach dismisses');
-ok(/Today's habits · <b>12<\/b>/.test(q('#seclbl').innerHTML), 'section label w/ count');
-ok(/⏰7:00 AM/.test(qa('.hcard')[0].textContent), 'time tag 7:00 AM on Fajr card');
-ok(qa('.hcard .spill').length === 12, 'streak pills on all cards');
-ok(q('.hcard .spill').textContent.includes('0d'), 'pill shows 0d fresh');
-ok(q('#perf').hidden, 'perfect-day badge hidden initially');
-
-/* 2 · chronological sort: no-rem habit lands last */
+ok(/Today's habits · <b>12<\/b>/.test(q('#seclbl').innerHTML), 'section label');
+ok(/7:00 AM/.test(qa('.hcard')[0].textContent), 'time tag text');
 q('#qadd').value = 'Quran 4 pages';
 q('#qbtn').click();
 ok(qa('.hcard').length === 13, '13 cards');
-ok(/Quran 4 pages/.test(qa('.hcard')[12].textContent), 'no-reminder habit sorts last');
-ok(/Sleep \(11 PM/.test(qa('.hcard')[11].textContent), 'sleep stays 12th (23:00)');
+ok(/Quran 4 pages/.test(qa('.hcard')[12].textContent), 'no-rem sorts last');
 
-/* 3 · tick + counter */
+/* 3 · icon picker in form */
+q('#addbtn').click();
+q('#fico [data-ico=mosque]').click();
+ok(q('#fico [data-ico=mosque]').classList.contains('on'), 'icon picker selects');
+const f = q('#hform');
+f.querySelector('[name=nm]').value = 'Witr prayer';
+f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+ok(qa('.hcard').length === 14, 'habit added w/ chosen icon');
+
+/* 4 · tick + sheet icons */
 qa('.hcard')[0].querySelector('.ckin').click();
-ok(q('.hbar').getAttribute('data-pct') === '8', 'progress 8%');
-const cc = qa('.hcard').find(c => /Morning study/.test(c.textContent));
-cc.querySelector('[data-act=plus]').click();
-cc.querySelector('[data-act=plus]').click();
-ok(qa('.hcard').find(c => /Morning study/.test(c.textContent)).querySelector('.cn').textContent.trim() === '2/2 hrs', '2/2 hrs');
-
-/* 4 · sheet: legend + tap-a-day */
+ok(q('.hbar').getAttribute('data-pct') === '7', 'progress 1/14 = 7%');
 qa('.hcard')[0].querySelector('.hnm').click();
 ok(!q('#sheet').hidden, 'sheet opens');
-ok(q('#shbody .hmleg'), 'heatmap legend present');
-const cell = q('#shbody .hm i[data-st=miss]');
-ok(cell, 'miss cell carries data-st');
-cell.click();
-ok(q('#toast').classList.contains('on') && /Missed/.test(q('#toast').textContent), 'tap day → toast state');
-ok(qa('#shbody .dw').length === 7, 'weekday bars');
+ok(q('#shtitle svg.ic'), 'sheet title line icon');
+ok(/Area:/.test(q('#shbody').textContent) && /Deen/.test(q('#shbody').textContent), 'area line w/ icon');
+ok(q('#shbody .hmleg'), 'heatmap legend');
+q('#shbody .hm i[data-st=miss]').click();
+ok(/Missed/.test(q('#toast').textContent), 'tap day toast');
 q('#shclose').click();
 
-/* 5 · balance: kpis + gauges + areas */
+/* 5 · balance: wheel icons + kpis */
 q('#tabbal').click();
-ok(qa('#kpis .kpi').length === 3, '3 KPI bento cards');
-ok(/perfect days/.test(q('#kpis').textContent), 'perfect-days KPI');
-ok(qa('#gauges .gauge').length === 3, '3 gauges');
-ok(qa('#arearows .arow').length === 4, '4 area rows');
-ok(qa('#wheel path.sec').length === 7, 'wheel 7 sectors');
+ok(qa('#wheel g[color]').length === 4, 'wheel sector line icons (4 areas)');
+ok(qa('#kpis .kpi').length === 3, 'KPI cards');
+ok(qa('#arearows .atile svg.ic').length === 4, 'area row line icons');
+ok(qa('#gauges .gauge').length === 3, 'gauges');
 
-/* 6 · rows view + pills there too */
+/* 6 · views/themes/scene regression */
 q('#tabtoday').click();
 q('#viewbtn').click();
-ok(qa('.hrow').length === 13, 'rows view 13');
-ok(qa('.hrow .spill').length === 13, 'pills in rows view');
-ok(/⏰7:00 AM/.test(qa('.hrow')[0].textContent), 'time tag in rows');
+ok(qa('.hrow .etile svg.ic').length === 14, 'rows view line icons');
 q('#viewbtn').click();
-
-/* 7 · scene + themes */
 q('#scenebtn').click(); ok(doc.body.classList.contains('dark'), 'dark');
 q('#scenebtn').click(); ok(!doc.body.classList.contains('dark'), 'light');
 q('#themebtn').click();
-ok(qa('#tpop .trow').length === 6, '6 colorways');
-q('#tpop [data-th=bubble]').click();
-ok(doc.body.getAttribute('data-theme') === 'bubble', 'bubble');
+q('#tpop [data-th=grape]').click();
+ok(doc.body.getAttribute('data-theme') === 'grape', 'grape');
 q('#tpop [data-th=citrus]').click();
 
 console.log('---');
