@@ -328,6 +328,79 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
   color:var(--tink);border:var(--bw) solid var(--tbrd);border-radius:14px;padding:10px 18px;font:900 12.5px var(--f);
   opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center;box-shadow:var(--sh3)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---- v9 motion + badges + onboarding ---- */
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translate(-50%,42px)}to{transform:translate(-50%,0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes drawTick{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes hpop{0%{transform:scale(1)}42%{transform:scale(1.24)}100%{transform:scale(1)}}
+@keyframes flamePulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.2) rotate(4deg)}}
+@keyframes shine{0%{background-position:-160% 0}100%{background-position:260% 0}}
+@keyframes badgeIn{0%{opacity:0;transform:translate(-50%,-22px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.03)}
+  20%{transform:translate(-50%,0) scale(1)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-16px)}}
+#habs .hrow,#habs .hcard{animation:popIn .34s cubic-bezier(.2,.85,.3,1) var(--d,0ms) backwards}
+.hbar i{transition:width .55s cubic-bezier(.2,.9,.25,1);position:relative}
+.hbar i::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
+  background-size:220% 100%;animation:shine 2.8s linear infinite}
+.ck.on,.ckin.on{animation:hpop .34s ease-out}
+.ck.on svg path,.ckin.on svg path{stroke-dasharray:30;animation:drawTick .4s ease-out}
+.spill.hot svg{animation:flamePulse 1.5s ease-in-out infinite}
+.sheet{animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+.sheetbg{animation:fadeIn .22s ease-out}
+#todaysec,#revsec,#balsec{animation:popIn .28s ease-out}
+.bpop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:98;display:flex;align-items:center;gap:10px;
+  background:var(--card);border:var(--bw) solid var(--bdc);border-radius:16px;padding:10px 16px;box-shadow:var(--sh);
+  animation:badgeIn 2.9s ease forwards;max-width:92vw}
+.bpop .bpi{width:40px;height:40px;flex:none;border-radius:12px;border:var(--bw) solid var(--bdc);background:var(--acc);
+  color:var(--acc-ink);display:grid;place-items:center}
+.bpop .bpi svg{width:21px;height:21px}
+.bpop .bpt{font:900 8.5px var(--f);letter-spacing:.12em;color:var(--mut)}
+.bpop .bpn{font:900 14px var(--f);color:var(--ink);letter-spacing:-.02em}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px;margin:0 0 12px}
+.bcell{background:var(--card2);border:var(--bw) solid var(--bdc);border-radius:14px;padding:11px 6px 9px;text-align:center;box-shadow:var(--sh3)}
+.bcell .bi{width:42px;height:42px;margin:0 auto 6px;border-radius:13px;border:var(--bw) solid var(--bdc);
+  background:var(--acc);color:var(--acc-ink);display:grid;place-items:center}
+.bcell .bi svg{width:21px;height:21px}
+.bcell b{display:block;font:900 10px var(--f);color:var(--ink);line-height:1.25}
+.bcell span{display:block;font:800 8px var(--f);color:var(--mut);margin-top:3px;line-height:1.3}
+.bcell.lock{opacity:.45;background:transparent;box-shadow:none;border-style:dashed}
+.bcell.lock .bi{background:var(--card);color:var(--mut)}
+.bcell.got{animation:popIn .3s ease-out backwards}
+.obwrap{padding:2px 0 4px}
+.obdots{display:flex;gap:7px;justify-content:center;margin:0 0 12px}
+.obdots i{width:9px;height:9px;border-radius:99px;background:var(--line);border:2px solid var(--bdc);transition:.25s}
+.obdots i.on{width:26px;background:var(--acc)}
+.obhead{margin:0 0 6px;color:var(--ink)}
+.obhead svg{width:min(100%,330px);height:auto;display:block}
+.obsub{font:800 12.5px var(--f);color:var(--mut);margin:0 0 14px;line-height:1.5}
+.obgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
+.pchip{display:flex;align-items:center;gap:8px;background:var(--card2);border:var(--bw) solid var(--bdc);border-radius:13px;
+  padding:9px 10px;cursor:pointer;font:900 11px var(--f);color:var(--ink);box-shadow:var(--sh3);text-align:left;transition:.16s}
+.pchip .pi{width:28px;height:28px;flex:none;border-radius:9px;border:var(--bw) solid var(--bdc);
+  display:grid;place-items:center;background:var(--pc);color:#fff}
+.pchip .pi svg{width:15px;height:15px}
+.pchip.on{background:var(--acc);color:var(--acc-ink);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shc)}
+.obname{width:100%;border:var(--bw) solid var(--bdc);background:var(--card2);border-radius:12px;padding:11px 12px;
+  font:700 13px var(--f);color:var(--ink);margin:0 0 12px;box-shadow:var(--sh3);outline:none}
+.obname.err{border-color:#dc2626;box-shadow:3px 3px 0 rgba(220,38,38,.35)}
+.obact{display:flex;gap:9px;align-items:center}
+.obact .btn{flex:1;justify-content:center}
+.obskip{border:0;background:transparent;color:var(--mut);font:900 11.5px var(--f);cursor:pointer;padding:9px 6px;text-decoration:underline}
+.thgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}
+.thb{border:var(--bw) solid var(--bdc);border-radius:13px;padding:8px;cursor:pointer;background:var(--card2);box-shadow:var(--sh3)}
+.thb .sw{display:flex;gap:3px;margin:0 0 6px}
+.thb .sw i{flex:1;height:20px;border-radius:5px;border:2px solid var(--bdc)}
+.thb b{font:900 9.5px var(--f);color:var(--ink);display:block;text-align:center}
+.thb.on{outline:3px solid var(--ink);outline-offset:2px}
+.esvg{display:block;width:112px;height:auto;margin:2px auto 8px;color:var(--ink)}
+.etitle{font:900 16px var(--f);color:var(--ink);text-align:center;letter-spacing:-.02em;margin:0 0 4px}
+.esub{font:800 12px var(--f);color:var(--mut);text-align:center;margin:0 0 12px;line-height:1.5}
+.eact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.emptybox{padding:20px 14px 18px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
 .tpop{position:fixed;top:62px;right:12px;z-index:80;width:238px;padding:12px}
 .trow{display:flex;align-items:center;gap:9px;border:var(--bw) solid var(--bdc);border-radius:12px;
   background:var(--card2);padding:8px 10px;margin:0 0 8px;cursor:pointer;box-shadow:var(--sh3)}
@@ -425,6 +498,7 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
     </section>
     <div class="footrow">
       <button class="fbtn" id="sharebtn" type="button">Share card</button>
+      <button class="fbtn" id="badgesbtn" type="button">Badges</button>
       <button class="fbtn" id="expbtn" type="button">Backup</button>
       <button class="fbtn" id="csvbtn" type="button">CSV</button>
       <button class="fbtn" id="impbtn" type="button">Restore</button>
@@ -510,6 +584,15 @@ var AREAS=[
 var DOW=["S","M","T","W","T","F","S"];
 var DOWL=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 var MILES=[{d:7,l:"Week Warrior"},{d:30,l:"Month Master"},{d:100,l:"Century Club"},{d:365,l:"Year Legend"}];
+var PRESETS=[
+  {nm:"Fajr (Farz)",ico:"mosque",col:"#047857",area:"deen",type:"yesno",rem:"05:10"},
+  {nm:"Quran — 4 pages",ico:"book",col:"#10b981",area:"deen",type:"count",goal:4,unit:"pages",rem:"06:00"},
+  {nm:"Morning study — 2 hrs",ico:"bulb",col:"#0077b6",area:"study",type:"count",goal:2,unit:"hrs",rem:"07:15"},
+  {nm:"Drink 8 glasses water",ico:"water",col:"#0d9488",area:"health",type:"count",goal:8,unit:"glass",rem:""},
+  {nm:"Workout / walk",ico:"heart",col:"#f43f5e",area:"health",type:"yesno",rem:"17:30"},
+  {nm:"Read 10 pages",ico:"book",col:"#a855f7",area:"mind",type:"yesno",rem:"21:30"},
+  {nm:"No phone after 11 PM",ico:"bed",col:"#6a2fc8",area:"health",type:"yesno",rem:"22:55"},
+  {nm:"Night study (9 – 12)",ico:"bulb",col:"#4f46e5",area:"study",type:"count",goal:3,unit:"hrs",rem:"21:00"}];
 var IC={
   grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
   rows:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="5" rx="2.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="2.5"/></svg>',
@@ -527,7 +610,9 @@ var IC={
   clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg>',
   aru:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>',
   ard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>',
-  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.7 6.8-3.9M8.4 13.3l6.8 3.9"/></svg>'};
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.7 6.8-3.9M8.4 13.3l6.8 3.9"/></svg>',
+  medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.5"/><path d="m9.5 9.5-3-6h11l-3 6"/><path d="m12 12 .9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.1l2-.3Z"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1.5"/><path d="M5.5 12.5V20h13v-7.5M12 8.5V20"/><path d="M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5H12Zm0 0s1.2-4.5 3.6-4.5a2.25 2.25 0 0 1 0 4.5H12Z"/></svg>'};
 var FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>';
 function fmt12(hm){var p=String(hm).split(":"),h=+p[0],m=p[1];var ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap;}
 /* ---- Slicons/Onyx-style line icon library (stroke, 24 box) ---- */
@@ -677,7 +762,7 @@ function load(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
   if(!s||!s.habits)s=seed();
-  if(!s.log)s.log={};if(!s.cnt)s.cnt={};if(!s.notif)s.notif={};
+  if(!s.log)s.log={};if(!s.cnt)s.cnt={};if(!s.notif)s.notif={};if(!s.badges)s.badges={};
   s.habits.forEach(function(h){
     if(!h.id)h.id=uid();
     if(!h.col)h.col=COLS[0];
@@ -831,6 +916,7 @@ function addCnt(h,ds,n){
 }
 function afterToggle(h,nowDone){
   if(nowDone){
+    checkBadges();
     var st=streak(h);
     for(var i=0;i<MILES.length;i++){
       if(st===MILES[i].d){
@@ -872,8 +958,8 @@ function render(){
     '<span class="hst">Strength <b>'+Math.round(avg*100)+'%</b></span>'+
     '<span class="hst">'+iconSVG("flame")+' <b>'+flames+'</b> on fire</span>';
   $("perf").hidden=!(dt.length&&dn===dt.length);
-  var lbl=chip==="arch"?"Archived":chip==="done"?"Done today":"Today's habits";
-  var nl=chip==="arch"?S.habits.filter(function(h){return h.arch;}).length:chip==="done"?dn:ac.length;
+  var lbl=chip==="arch"?"Archived":chip==="done"?"Done today":chip==="off"?"Not due today":"Today's habits";
+  var nl=chip==="arch"?S.habits.filter(function(h){return h.arch;}).length:chip==="done"?dn:chip==="off"?ac.filter(function(h){return !isDue(h,today());}).length:ac.length;
   $("seclbl").innerHTML=lbl+' · <b>'+nl+'</b>';
   renderChips();renderHabs();
   if(TAB==="balance")renderBalance();
@@ -881,7 +967,7 @@ function render(){
 }
 function renderChips(){
   var el=$("chips"),h="";
-  [["active","Active"],["done","Done today"],["arch","Archived"]].forEach(function(c){
+  [["active","Active"],["done","Done today"],["off","Not today"],["arch","Archived"]].forEach(function(c){
     h+='<button class="chip'+(chip===c[0]?" on":"")+'" data-chip="'+c[0]+'" type="button">'+c[1]+'</button>';
   });
   el.innerHTML=h;
@@ -930,6 +1016,7 @@ function renderHabs(){
     if(chip==="arch")return !!h.arch;
     if(h.arch)return false;
     if(chip==="done")return isDue(h,today())&&doneOn(h,today());
+    if(chip==="off")return !isDue(h,today());
     return true;
   });
   if(chip==="active"){
@@ -938,21 +1025,19 @@ function renderHabs(){
   }
   /* manual order (seed is chronological; reorder via sheet arrows) */
   if(!list.length){
-    box.innerHTML='<div class="card"><div class="empty">'+
-      (chip==="arch"?"No archived habits yet.":
-       chip==="done"?"Nothing completed today yet — land the first tick!":
-       "No habits yet — type one above and hit +")+'</div></div>';
+    box.innerHTML='<div class="card emptybox">'+emptyHTML()+'</div>';
     return;
   }
   var wrap;
   if(VIEW==="cards"){wrap=document.createElement("div");wrap.className="hgrid";}
   else{wrap=document.createElement("div");}
-  list.forEach(function(h){
+  list.forEach(function(h,hi){
     var d=isDue(h,today())&&doneOn(h,today());
     var st=strength(h),sk=streak(h);
     var isNew=(Date.now()-(h.cr||0))<48*3600*1000;
     var el=document.createElement("div");
     el.style.setProperty("--hc",h.col);
+    el.style.setProperty("--d",(Math.min(hi,11)*26)+"ms");
     el.setAttribute("data-hid",h.id);
     var off=!isDue(h,today())&&chip==="active"&&!h.arch;
     var pz=isPausedNow(h);
@@ -1172,7 +1257,7 @@ function quickAdd(){
   }
   S.habits.push({id:uid(),nm:v,ico:"star",col:COLS[S.habits.length%COLS.length],type:"yesno",
     days:[],rem:"",arch:false,cr:Date.now(),area:"health"});
-  save();$("qadd").value="";render();
+  save();$("qadd").value="";render();checkBadges();
   blip(880,.08);buzz(12);toast("Saved ✓ "+v);
 }
 $("qbtn").onclick=quickAdd;
@@ -1227,7 +1312,7 @@ function openSheet(h){
   $("shedit").onclick=function(){closeSheet();startEdit(h);};
   $("shpause").onclick=function(){
     if(isPausedNow(h)){h.pzs[h.pzs.length-1].t=dayShift(1);toast("Resumed — streak live again");}
-    else{h.pzs.push({f:today(),t:null});toast("Frozen — streak safe, no misses counted");}
+    else{h.pzs.push({f:today(),t:null});toast("Frozen — streak safe, no misses counted");checkBadges();}
     save();closeSheet();render();
   };
   $("shup").onclick=function(){
@@ -1254,6 +1339,243 @@ function openSheet(h){
 function closeSheet(){$("sheet").hidden=true;$("sheetbg").hidden=true;}
 $("shclose").onclick=closeSheet;
 $("sheetbg").onclick=closeSheet;
+
+/* ------- v9 badges ------- */
+var BADGES=[
+  {k:"first",n:"First Step",d:"Add your first habit",ic:"spark"},
+  {k:"five",n:"Collector",d:"5 habits in your list",ic:"grid"},
+  {k:"ten",n:"Habit Vault",d:"10 habits in your list",ic:"pack"},
+  {k:"tick",n:"First Tick",d:"Complete a habit once",ic:"check"},
+  {k:"day",n:"Perfect Day",d:"All due habits done in a day",ic:"flame"},
+  {k:"s3",n:"On Fire",d:"3-day streak on any habit",ic:"flame"},
+  {k:"s7",n:"Week Warrior",d:"7-day streak",ic:"medal"},
+  {k:"s30",n:"Month Master",d:"30-day streak",ic:"medal"},
+  {k:"s100",n:"Century Club",d:"100-day streak",ic:"star"},
+  {k:"freeze",n:"Ice Shield",d:"Use a streak freeze",ic:"pause"},
+  {k:"week",n:"Week Closer",d:"90%+ week completion",ic:"clip"},
+  {k:"share",n:"Sharer",d:"Share your progress card",ic:"share"}];
+function badgeIcon(k){
+  if(k==="check")return IC.check;
+  if(k==="pause")return IC.pause;
+  if(k==="share")return IC.share;
+  if(k==="medal")return IC.medal;
+  if(k==="grid")return IC.grid;
+  if(k==="clip")return IC.clip;
+  return iconSVG(k);
+}
+function earnedBadges(){
+  var g={};
+  if(S.habits.length>=1)g.first=1;
+  if(S.habits.length>=5)g.five=1;
+  if(S.habits.length>=10)g.ten=1;
+  var ticked=(Object.keys(S.log||{}).length+Object.keys(S.cnt||{}).length)>0,maxS=0;
+  S.habits.forEach(function(h){
+    var st=streak(h);if(st>maxS)maxS=st;
+  });
+  if(ticked)g.tick=1;
+  if(maxS>=3)g.s3=1;
+  if(maxS>=7)g.s7=1;
+  if(maxS>=30)g.s30=1;
+  if(maxS>=100)g.s100=1;
+  var dt=dueToday();
+  if(dt.length){
+    var allDone=dt.every(function(h){return doneOn(h,today());});
+    var anyLogged=dt.some(function(h){
+      return (S.log[today()]&&S.log[today()][h.id])||(S.cnt[today()]&&S.cnt[today()][h.id]);
+    });
+    if(allDone&&anyLogged)g.day=1;
+  }
+  if(S.habits.some(function(h){return (h.pzs||[]).length;}))g.freeze=1;
+  if(wkRate(0)>=0.9)g.week=1;
+  if(S.shared)g.share=1;
+  return g;
+}
+function checkBadges(){
+  if(!S.badges)S.badges={};
+  var g=earnedBadges(),fresh=[];
+  BADGES.forEach(function(b){if(g[b.k]&&!S.badges[b.k]){S.badges[b.k]=today();fresh.push(b);}});
+  if(fresh.length){
+    save();
+    badgePop(fresh[0]);
+    for(var fi=1;fi<fresh.length;fi++){
+      (function(b,i){setTimeout(function(){badgePop(b);},i*1500);})(fresh[fi],fi);
+    }
+    updateBadgesBtn();
+  }
+}
+var bpT=null;
+function badgePop(b){
+  var old=document.querySelector(".bpop");if(old)old.remove();
+  var el=document.createElement("div");
+  el.className="bpop";el.setAttribute("role","status");
+  el.innerHTML='<span class="bpi">'+badgeIcon(b.ic)+'</span><span><span class="bpt">BADGE UNLOCKED</span><span class="bpn">'+b.n+'</span></span>';
+  document.body.appendChild(el);
+  blip(880,.09);setTimeout(function(){blip(1175,.12);},110);buzz([20,30,20]);
+  clearTimeout(bpT);bpT=setTimeout(function(){if(el.parentNode)el.remove();},3000);
+}
+function updateBadgesBtn(){
+  var b=$("badgesbtn");if(!b)return;
+  var n=S.badges?Object.keys(S.badges).length:0;
+  b.innerHTML=IC.medal+" Badges"+(n?' <b style="font:900 11px var(--f)">'+n+"/"+BADGES.length+"</b>":"");
+}
+function openBadges(){
+  if(!S.badges)S.badges={};
+  $("shtitle").innerHTML=IC.medal+" Badges";
+  var got=BADGES.filter(function(b){return S.badges[b.k];}).length;
+  var h='<div class="shstats" style="--hc:var(--acc)">'+
+    '<div class="shs"><b>'+got+'</b><span>earned</span></div>'+
+    '<div class="shs"><b>'+(BADGES.length-got)+'</b><span>locked</span></div>'+
+    '<div class="shs"><b>'+Math.round(got/BADGES.length*100)+'%</b><span>progress</span></div>'+
+    '<div class="shs"><b>'+S.habits.length+'</b><span>habits</span></div></div>'+
+    '<div class="bgrid">';
+  BADGES.forEach(function(b,i){
+    var on=!!S.badges[b.k];
+    h+='<div class="bcell'+(on?" got":" lock")+'" style="animation-delay:'+(i*24)+'ms">'+
+      '<span class="bi">'+badgeIcon(b.ic)+'</span><b>'+b.n+'</b><span>'+(on?"Earned "+S.badges[b.k]:b.d)+'</span></div>';
+  });
+  h+='</div><div class="hmleg">Badges unlock automatically — keep the loops running.</div>';
+  $("shbody").innerHTML=h;
+  $("sheet").hidden=false;$("sheetbg").hidden=false;
+  updateBadgesBtn();
+}
+
+/* ------- v9 empty states ------- */
+function emptySVG(kind){
+  var ink="currentColor";
+  if(kind==="none")return '<svg class="esvg" viewBox="0 0 120 92" fill="none" aria-hidden="true">'+
+    '<rect x="20" y="24" width="76" height="52" rx="9" stroke="'+ink+'" stroke-width="4" stroke-dasharray="9 7"/>'+
+    '<path d="M58 38v24M46 50h24" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M26 18 30 10M94 18 90 10" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>'+
+    '<circle cx="103" cy="66" r="5" stroke="'+ink+'" stroke-width="3.5"/></svg>';
+  if(kind==="rest")return '<svg class="esvg" viewBox="0 0 120 92" fill="none" aria-hidden="true">'+
+    '<rect x="18" y="22" width="80" height="54" rx="10" stroke="'+ink+'" stroke-width="4"/>'+
+    '<path d="m44 40 12 10-12 10M64 60h22" stroke="'+ink+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M88 14 92 6M14 16 10 8" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  if(kind==="free")return '<svg class="esvg" viewBox="0 0 120 92" fill="none" aria-hidden="true">'+
+    '<circle cx="58" cy="46" r="26" stroke="'+ink+'" stroke-width="4"/>'+
+    '<path d="m47 46 8 8 16-17" stroke="'+ink+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M96 16l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM18 62l1.8 5 5 1.8-5 1.8L18 76l-1.8-5.4-5-1.8 5-1.8Z" fill="'+ink+'"/></svg>';
+  return '<svg class="esvg" viewBox="0 0 120 92" fill="none" aria-hidden="true">'+
+    '<rect x="22" y="20" width="72" height="18" rx="6" stroke="'+ink+'" stroke-width="4"/>'+
+    '<path d="M28 38v30a8 8 0 0 0 8 8h44a8 8 0 0 0 8-8V38" stroke="'+ink+'" stroke-width="4"/>'+
+    '<path d="M48 54h20" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+function emptyHTML(){
+  if(chip==="arch")return emptySVG("arch")+'<div class="etitle">Nothing archived</div>'+
+    '<div class="esub">Habits you archive rest here — history stays safe, nothing gets deleted.</div>';
+  if(chip==="done")return emptySVG("rest")+'<div class="etitle">No ticks yet today</div>'+
+    '<div class="esub">Land the first check-in and it will show up right here.</div>'+
+    '<div class="eact"><button class="btn pri" type="button" data-emp="active">Back to today</button></div>';
+  if(chip==="off")return emptySVG("free")+'<div class="etitle">Everything is due today</div>'+
+    '<div class="esub">No rest-day habits — your whole list is scheduled for today.</div>'+
+    '<div class="eact"><button class="btn pri" type="button" data-emp="active">Back to today</button></div>';
+  if(!S.habits.length)return emptySVG("none")+'<div class="etitle">Start your first habit</div>'+
+    '<div class="esub">Type a habit above and hit + — or pick ready-made starters.</div>'+
+    '<div class="eact"><button class="btn pri" type="button" data-emp="onb">Pick starters</button>'+
+    '<button class="btn" type="button" data-emp="add">Custom habit</button></div>';
+  return emptySVG("free")+'<div class="etitle">All clear</div>'+
+    '<div class="esub">Nothing is due right now. Add a habit for later, or enjoy the break.</div>'+
+    '<div class="eact"><button class="btn" type="button" data-emp="add">Add habit</button></div>';
+}
+
+/* ------- v9 onboarding ------- */
+var obStep=1,obSel=[],obTheme=THEME,obName="";
+function openSheetRaw(title){
+  $("shtitle").innerHTML=title;
+  $("sheet").hidden=false;$("sheetbg").hidden=false;
+}
+function obDots(){
+  return '<div class="obdots">'+[1,2,3].map(function(i){
+    return '<i class="'+(i===obStep?"on":"")+'"></i>';}).join("")+'</div>';
+}
+function startOnboarding(){
+  obStep=1;obSel=[0,2,3];obTheme=THEME;obName="";renderOnb();
+}
+function renderOnb(){
+  var t="";
+  if(obStep===1){
+    t='<div class="obwrap">'+obDots()+
+      '<div class="obhead" id="obh1"></div>'+
+      '<div class="obsub">Loop-style strength engine — streaks, heatmaps, life balance, weekly review. Everything stays offline on this device.</div>'+
+      '<div class="obact"><button class="btn pri" id="obnext" type="button">Start setup</button>'+
+      '<button class="obskip" id="obskip" type="button">Use sample routine</button></div></div>';
+  }else if(obStep===2){
+    t='<div class="obwrap">'+obDots()+
+      '<div class="obhead" id="obh2"></div>'+
+      '<div class="obsub">Pick the ones you actually want — you can edit, reorder or delete every habit later.</div>'+
+      '<div class="obgrid" id="obgrid">'+PRESETS.map(function(p,i){
+        return '<button class="pchip'+(obSel.indexOf(i)>=0?" on":"")+'" type="button" data-p="'+i+'" style="--pc:'+p.col+'">'+
+          '<span class="pi">'+iconSVG(p.ico)+'</span><span>'+esc(p.nm)+'</span></button>';}).join("")+'</div>'+
+      '<input class="obname" id="obname" type="text" maxlength="60" placeholder="Optional first habit of your own">'+
+      '<div class="ferr" id="obnameerr" hidden>Choose at least one starter</div>'+
+      '<div class="obact"><button class="btn" id="obback" type="button">Back</button>'+
+      '<button class="btn pri'+(obSel.length?"":" dis")+'" id="obnext" type="button"'+(obSel.length?"":" disabled")+'>Next</button></div></div>';
+  }else{
+    t='<div class="obwrap">'+obDots()+
+      '<div class="obhead" id="obh3"></div>'+
+      '<div class="obsub">Pick the vibe. Themes and dark mode can be changed any time from the header.</div>'+
+      '<div class="thgrid" id="obthemes">'+THEMES.map(function(th){
+        return '<button class="thb'+(th[0]===obTheme?" on":"")+'" type="button" data-th="'+th[0]+'">'+
+          '<span class="sw">'+th[2].slice(0,4).map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+'</span>'+
+          '<b>'+th[1].split(" · ")[0]+'</b></button>';}).join("")+'</div>'+
+      '<div class="obact"><button class="btn" id="obback" type="button">Back</button>'+
+      '<button class="btn pri" id="obfin" type="button">Build my list</button></div></div>';
+  }
+  openSheetRaw(IC.gift+" Set up Azz Habits");
+  $("shbody").innerHTML=t;
+  if(obStep===2&&$("obname")){
+    $("obname").value=obName;
+    $("obname").addEventListener("input",function(){obName=this.value;});
+  }
+  if(obStep===1)$("obh1").innerHTML=pxSVG("WELCOME.");
+  if(obStep===2)$("obh2").innerHTML=pxSVG("PICK HABITS.");
+  if(obStep===3)$("obh3").innerHTML=pxSVG("MAKE IT YOURS.");
+  var nx=$("obnext"),bk=$("obback");
+  if(bk)bk.onclick=function(){obStep--;renderOnb();};
+  if($("obskip"))$("obskip").onclick=function(){
+    S.onb=1;save();closeSheet();render();updateBadgesBtn();
+    toast("Sample routine loaded — tap any habit to edit");
+  };
+  if($("obgrid"))$("obgrid").onclick=function(e){
+    var b=e.target.closest?e.target.closest("[data-p]"):null;if(!b)return;
+    var i=parseInt(b.getAttribute("data-p"),10),k=obSel.indexOf(i);
+    if(k>=0)obSel.splice(k,1);else obSel.push(i);
+    blip(660,.04);renderOnb();
+  };
+  if($("obthemes"))$("obthemes").onclick=function(e){
+    var b=e.target.closest?e.target.closest("[data-th]"):null;if(!b)return;
+    obTheme=b.getAttribute("data-th");applyTheme(obTheme);blip(760,.05);renderOnb();
+  };
+  if(nx)nx.onclick=function(){
+    if(obStep===1){obStep=2;renderOnb();return;}
+    if($("obname"))obName=$("obname").value;
+    var extra=obName.trim();
+    if(!obSel.length&&!extra){
+      var er=$("obnameerr");if(er)er.hidden=false;
+      if($("obname"))$("obname").classList.add("err");
+      return;
+    }
+    obStep=3;renderOnb();
+  };
+  if($("obfin"))$("obfin").onclick=finishOnb;
+}
+function finishOnb(){
+  if($("obname"))obName=$("obname").value;
+  var extra=obName.trim();
+  var list=[];
+  obSel.slice().sort(function(a,b){return a-b;}).forEach(function(i){
+    var p=PRESETS[i];if(!p)return;
+    var h={id:uid(),nm:p.nm,ico:p.ico,col:p.col,type:p.type,days:[],rem:p.rem||"",arch:false,cr:Date.now(),area:p.area};
+    if(p.type==="count"){h.goal=p.goal;h.unit=p.unit;}
+    list.push(h);
+  });
+  if(extra)list.push({id:uid(),nm:extra,ico:"star",col:COLS[list.length%COLS.length],type:"yesno",days:[],rem:"",arch:false,cr:Date.now(),area:"health"});
+  S.habits=list;S.onb=1;save();
+  applyTheme(obTheme);closeSheet();render();updateBadgesBtn();checkBadges();
+  confetti();buzz([30,40,30]);blip(990,.1);
+  setTimeout(function(){blip(1320,.14);},130);
+  toast(list.length+" habits ready — let's go");
+}
 
 /* ------- form ------- */
 function renderFormBits(){
@@ -1354,7 +1676,7 @@ $("hform").onsubmit=function(e){
     }
     S.habits.push(nh);
   }
-  save();f.reset();openForm(false);render();toast("Habit saved ✓");
+  save();f.reset();openForm(false);render();toast("Habit saved ✓");checkBadges();
 };
 
 /* ------- backup / csv / restore ------- */
@@ -1438,6 +1760,7 @@ function shareCard(){
   x.fillStyle="rgba(17,17,17,.65)";x.font="800 16px system-ui,sans-serif";
   x.fillText("LOOP-STYLE STRENGTH ENGINE · ARBAZX1407",56,930);
   var send=function(blob){
+    S.shared=(S.shared||0)+1;save();checkBadges();
     var f=new File([blob],"azz-habits-"+today()+".png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[f]})){
       navigator.share({files:[f],title:"Azz Habits",text:"Today's progress"}).catch(function(){});
@@ -1577,6 +1900,15 @@ $("px1").innerHTML=pxSVG("BUILD HABITS.");
 $("px2").innerHTML=pxSVG("KEEP STREAKS.");
 $("qclear").innerHTML=IC.x;
 $("sharebtn").innerHTML=IC.share+"Share card";
+updateBadgesBtn();
+$("badgesbtn").onclick=openBadges;
+$("habs").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-emp]"):null;if(!b)return;
+  var k=b.getAttribute("data-emp");
+  if(k==="add"){$("addbtn").click();}
+  else if(k==="active"){chip="active";render();}
+  else if(k==="onb"){startOnboarding();}
+});
 $("blogo").innerHTML=iconSVG("flame");
 $("bt1").innerHTML=iconSVG("target");
 $("bt2").innerHTML=iconSVG("chart");
@@ -1587,6 +1919,7 @@ $("csvbtn").innerHTML=iconSVG("file")+"CSV";
 $("impbtn").innerHTML=iconSVG("up")+"Restore";
 renderFormBits();
 applyTheme(THEME);applyDM();setView(VIEW);render();
+if(!S.habits.length&&!S.onb)startOnboarding();
 })();
 </script>
 </body>
