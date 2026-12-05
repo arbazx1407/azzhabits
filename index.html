@@ -448,7 +448,31 @@ function uid(){return "h"+Date.now().toString(36)+Math.random().toString(36).sli
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function areaOf(h){for(var i=0;i<AREAS.length;i++)if(AREAS[i].id===h.area)return AREAS[i];return AREAS[1];}
 
-function seed(){return {habits:[],log:{},cnt:{},notif:{}};}
+/* User-dictated daily routine (spoken 2026-12-05) as trackable habits w/ reminders:
+   sleep 11pm-6am, Fajr farz 7:00, study 2h, school prep, school 10-4 (Mon-Sat),
+   Asr 4:15-4:45, rest, Maghrib 5:30-6, dinner, Isha 7-8:15, home, night study 9-12. */
+function seedHabits(){
+  var t=Date.now()-49*3600*1000;
+  function H(id,emo,nm,col,type,goal,unit,days,rem,area){
+    return {id:id,nm:nm,emo:emo,col:col,type:type,goal:goal,unit:unit,days:days,rem:rem,arch:false,cr:t,area:area};
+  }
+  var DAILY=[],MS=[1,2,3,4,5,6];
+  return [
+    H("seed01","🕌","Fajr (Farz)","#047857","yesno",0,"",DAILY,"07:00","deen"),
+    H("seed02","📖","Morning study — 2 hours","#0077b6","count",2,"hrs",DAILY,"07:15","study"),
+    H("seed03","🎒","Prepare for school","#4f46e5","yesno",0,"",MS,"09:15","study"),
+    H("seed04","🏫","School (10 AM – 4 PM)","#4f46e5","yesno",0,"",MS,"10:00","study"),
+    H("seed05","🕌","Asr (4:15 – 4:45)","#047857","yesno",0,"",DAILY,"16:15","deen"),
+    H("seed06","🛋️","Rest","#0d9488","yesno",0,"",DAILY,"16:45","health"),
+    H("seed07","🕌","Maghrib (5:30 – 6:00)","#047857","yesno",0,"",DAILY,"17:30","deen"),
+    H("seed08","🍽️","Dinner","#0d9488","yesno",0,"",DAILY,"18:00","health"),
+    H("seed09","🕌","Isha (7:00 – 8:15)","#047857","yesno",0,"",DAILY,"19:00","deen"),
+    H("seed10","🏠","Come home & relax","#be185d","yesno",0,"",DAILY,"20:15","fun"),
+    H("seed11","📚","Night study (9 – 12)","#0077b6","count",3,"hrs",DAILY,"21:00","study"),
+    H("seed12","😴","Sleep (11 PM – 6 AM)","#6a2fc8","yesno",0,"",DAILY,"23:00","health")
+  ];
+}
+function seed(){return {habits:seedHabits(),log:{},cnt:{},notif:{},seeded:1};}
 function load(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY));}catch(e){}
@@ -463,6 +487,10 @@ function load(){
     if(!h.cr)h.cr=Date.now();
     if(!h.area)h.area="health";
   });
+  if(!s.seeded&&!s.habits.length){
+    s.habits=seedHabits();s.seeded=1;
+    try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  }
   return s;
 }
 var S=load();
