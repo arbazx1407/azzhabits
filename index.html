@@ -467,6 +467,30 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
 .rmlink{flex:none;width:13px;border-top:3px dashed var(--line2);margin:18px 0 0;opacity:.65}
 .acard span .ic{width:10px;height:10px;vertical-align:-1px}
 @media (max-width:430px){.rvrow .ppillbar{display:none}}
+/* ---- v11 refs deep-pass (R2 meta+spark, R4 panels, R5 circles) ---- */
+.gmeta{font:800 9.5px var(--f);color:var(--mut);margin:0 0 8px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.gmeta b{color:var(--ink);font:900 9.5px var(--f)}
+.gmeta i{width:3px;height:3px;border-radius:99px;background:var(--mut);display:inline-block}
+.bnc .bspark{display:block;width:100%;height:20px;margin-top:5px}
+.bnc .bdelta{font:900 8.5px var(--f);opacity:.8;margin-top:2px}
+.cpanels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:470px){.cpanels{grid-template-columns:1fr}}
+.cpanel{border:var(--bw) solid var(--bdc);border-radius:14px;background:var(--card2);box-shadow:var(--sh3);
+  padding:10px 11px 9px 14px;position:relative;overflow:hidden;animation:popIn .3s ease-out backwards}
+.cpanel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pc)}
+.cph{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.cph .cn{width:24px;height:24px;flex:none;border-radius:999px;border:var(--bw) solid var(--bdc);
+  background:var(--pc);color:#111;font:900 10px var(--f);display:grid;place-items:center}
+.cph b{flex:1;min-width:0;font:900 12px var(--f);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cph .ci{width:20px;height:20px;flex:none;color:var(--pc)}
+.cph .ci svg{width:20px;height:20px}
+.cpl{font:600 10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);
+  display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.cpl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpl b{font:800 10.5px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.cpf{margin-top:7px;font:800 8.5px var(--f);color:var(--mut);display:flex;align-items:center;gap:5px}
+.cpf .ic{width:10px;height:10px}
+.bcell .bi{border-radius:999px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
@@ -513,6 +537,7 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
   <section id="todaysec">
     <div class="card coach" id="coach" hidden><span>Quick tour: tap a habit's name for its 365-day heatmap & stats · the yellow + adds habits · the Balance tab spins your life wheel.</span><button class="btn pri" id="coachok" type="button">Got it</button></div>
     <div class="greet" id="greet"></div>
+    <div class="gmeta" id="gmeta"></div>
     <div class="pxhead" id="px1" role="heading" aria-level="1" aria-label="Build habits"></div>
     <div class="pxhead" id="px2" role="heading" aria-level="1" aria-label="Keep streaks"></div>
     <div class="dateline" id="dateline"></div>
@@ -1040,6 +1065,11 @@ function render(){
   ac.forEach(function(h){avg+=strength(h);});
   avg=ac.length?avg/ac.length:0;
   var flames=ac.filter(function(h){return streak(h)>=3;}).length;
+  var firstCr=Date.now();
+  S.habits.forEach(function(h){if(h.cr&&h.cr<firstCr)firstCr=h.cr;});
+  var dayN=Math.max(1,Math.floor((Date.now()-firstCr)/864e5)+1);
+  $("gmeta").innerHTML='Day <b>'+dayN+'</b><i></i><b>'+ac.length+'</b> habits<i></i><b>'+
+    Math.round(avg*100)+'%</b> strength<i></i><b>'+flames+'</b> on fire';
   $("hstats").innerHTML=
     '<span class="hst">Today <b>'+dn+"/"+dt.length+'</b></span>'+
     '<span class="hst">Strength <b>'+Math.round(avg*100)+'%</b></span>'+
@@ -1184,6 +1214,20 @@ function dayRate(ds){
   var due=0,done=0;
   activeHabits().forEach(function(h){if(isDue(h,ds)){due++;if(doneOn(h,ds))done++;}});
   return {due:due,done:done,r:due?done/due:0};
+}
+function rates7(){
+  var v=[];for(var i=6;i>=0;i--)v.push(dayRate(dayShift(i)).r);
+  return v;
+}
+function sparkSVG(vals){
+  var W=100,H=20,pts=[];
+  for(var i=0;i<vals.length;i++){
+    var x=i*(W/(vals.length-1)),y=H-2-vals[i]*(H-5);
+    pts.push(x.toFixed(1)+","+y.toFixed(1));
+  }
+  return '<svg class="bspark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
+    '<polyline points="'+pts.join(" ")+'" fill="none" stroke="rgba(17,17,17,.8)" stroke-width="2.4"'+
+    ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function renderWeekStrip(){
   if(!schedDay)schedDay=today();
@@ -1375,7 +1419,8 @@ function renderReview(){
   }
   $("bento").innerHTML=
     '<div class="bnc" style="--bc:#8b9cf6"><span class="bni">'+iconSVG("clip")+'</span><div class="bnl">This week</div>'+
-    '<div class="bnv">'+doneW+'<small>/'+dueW+' checks</small></div></div>'+
+    '<div class="bnv">'+doneW+'<small>/'+dueW+' checks</small></div>'+sparkSVG(rates7())+
+    '<div class="bdelta">'+(dlt>=0?"+":"−")+Math.abs(dlt)+' pts vs last wk</div></div>'+
     '<div class="bnc" style="--bc:var(--acc)"><span class="bni">'+iconSVG("flame")+'</span><div class="bnl">On fire</div>'+
     '<div class="bnv">'+fire+'<small> streaks 3d+</small></div></div>'+
     '<div class="bnc" style="--bc:#34d399"><span class="bni">'+IC.check+'</span><div class="bnl">30-day rate</div>'+
@@ -1420,20 +1465,33 @@ function renderReview(){
       '<span class="rvpct">'+pctv+'%</span></div>';
   });
   $("rvhabs").innerHTML=rows||'<div class="empty">No active habits.</div>';
-  var areas="";
-  AREAS.forEach(function(a){
+  var areas="",ci2=0;
+  AREAS.forEach(function(a,ai3){
     var hs=activeHabits().filter(function(h){return (h.area||"health")===a.id;});
     if(!hs.length)return;
-    var due=0,sc2=0;
+    ci2++;
+    var due=0,sc2=0,bs2=0;
     for(var i3=0;i3<7;i3++){
       var d3=new Date(m);d3.setDate(d3.getDate()+i3);var ds3=iso(d3);
       hs.forEach(function(h){if(!pausedOn(h,ds3)&&dueOn(h,ds3)){due++;sc2+=valOf(h,ds3);}});
     }
-    areas+='<div class="arow" style="--ac:'+a.c+'"><span class="atile">'+iconSVG(a.ico)+'</span>'+
-      '<div class="amid"><div class="anm">'+a.n+'</div><div class="asub">'+hs.length+' habit'+(hs.length>1?"s":"")+' this week</div></div>'+
-      '<div class="apct"><b>'+(due?Math.round(sc2/due*100):0)+'%</b><span>week</span></div></div>';
+    hs.forEach(function(h){bs2=Math.max(bs2,bestStreak(h));});
+    var rows2=hs.map(function(h){
+      var hd=0,hc2=0;
+      for(var i4=0;i4<7;i4++){
+        var d4=new Date(m);d4.setDate(d4.getDate()+i4);var ds4=iso(d4);
+        if(!pausedOn(h,ds4)&&dueOn(h,ds4)){hd++;hc2+=valOf(h,ds4);}
+      }
+      var nm2=h.nm.length>16?h.nm.slice(0,15)+"…":h.nm;
+      return '<div class="cpl"><span>'+esc(nm2)+'</span><b>'+(hd?Math.round(hc2/hd*100):0)+'%</b></div>';
+    }).join("");
+    areas+='<div class="cpanel" style="--pc:'+a.c+';animation-delay:'+(ci2*40)+'ms">'+
+      '<div class="cph"><span class="cn">'+("0"+ci2).slice(-2)+'</span><b>'+a.n+'</b>'+
+      '<span class="ci">'+iconSVG(a.ico)+'</span></div>'+rows2+
+      '<div class="cpf">'+iconSVG("flame")+' best '+bs2+' · '+(due?Math.round(sc2/due*100):0)+
+      '% week · '+hs.length+' habit'+(hs.length>1?"s":"")+'</div></div>';
   });
-  $("rvareas").innerHTML=areas||'<div class="empty">No areas yet.</div>';
+  $("rvareas").innerHTML=areas?'<div class="cpanels">'+areas+'</div>':'<div class="empty">No areas yet.</div>';
 }
 $("wkprev").onclick=function(){WK--;renderReview();};
 $("wknext").onclick=function(){if(WK<0){WK++;renderReview();}};

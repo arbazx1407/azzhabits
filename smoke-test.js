@@ -181,6 +181,17 @@ ok(qa('#arearows .aflag').map(f => f.textContent).join(',') === '01,02,03,04', '
 ok(qa('#arearows .acic').length === 4, 'circular icon tiles on area cards');
 ok(/strength/.test(q('#arearows').textContent), 'area card captions carry strength');
 
+/* v11 deep-pass: meta row, sparkline, category panels, circular badges */
+ok(/Day \d+/.test(q('#gmeta').textContent) && /habits/.test(q('#gmeta').textContent) && /strength/.test(q('#gmeta').textContent) && /on fire/.test(q('#gmeta').textContent), 'greeting meta row (day/habits/strength/fire)');
+ok(q('#bento .bspark polyline') !== null, 'bento card carries 7-day sparkline');
+ok(qa('#bento .bspark polyline')[0].getAttribute('points').split(' ').length === 7, 'sparkline has 7 points');
+ok(/pts vs last wk/.test(q('#bento .bdelta').textContent), 'delta chip vs last week');
+ok(qa('#rvareas .cpanels .cpanel').length === 4, 'area category panels (R4) render');
+ok(qa('#rvareas .cph .cn').map(n => n.textContent).join(',') === '01,02,03,04', 'panel number circles 01-04');
+ok(qa('#rvareas .cpl').length === 12, 'monospace habit rows across panels');
+ok(/% week/.test(q('#rvareas .cpf').textContent), 'panel footer captions');
+ok(css.includes('.bcell .bi{border-radius:999px}'), 'badge tiles circular (R5)');
+
 /* streak roadmap stepper (ref R4) */
 q('#tabtoday').click();
 qa('#habs .hcard')[0].querySelector('.hnm').click();

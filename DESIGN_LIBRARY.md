@@ -44,3 +44,8 @@ Refs live in /home/user/uploads/ (Screenshot_2026-12-05-22-*). Neo-brutal base: 
 8. Solid saturated cards for KPIs, white/cards for lists; keep borders+shadows consistent.
 9. Avatar stacks w/ +N for shared/ownership; importance = Low/Medium/High pills.
 10. Reduced-motion + a11y labels still mandatory on every animated piece (Azz Habits rule).
+
+## Applied map (keep current)
+- v10: R1 bento+donut+pills/progress bars (Review), R2 greeting+week strip+schedule (Today), R3 flags + R5 circles (Balance area cards), R4 stepper (habit sheet roadmap).
+- v11 deep-pass: R2 meta row under greeting (Day N · habits · strength · on fire) + 7-day sparkline & delta chip in bento card 1; R4 monospace category panels replace Review area-split rows (.cpanels/.cpanel/.cpl/.cpf with numbered circle + side color rail); R5 circular tiles for badge grid (.bcell .bi radius 999px).
+- Still unused (future): avatar stacks +N (shared/ownership), importance pills (Low/Med/High), pastel sidebar shell (desktop layout), "All ▾" corner filter on donut, table link columns.
