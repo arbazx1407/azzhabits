@@ -1,4 +1,4 @@
-/* Azz Habits v4 (seeded routine) — jsdom smoke suite */
+/* Azz Habits v5 (clarity wave) — jsdom smoke suite */
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync('/home/user/Azz_Habits/index.html', 'utf8');
@@ -12,62 +12,66 @@ const q = s => doc.querySelector(s), qa = s => [...doc.querySelectorAll(s)];
 let fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'PASS' : 'FAIL') + ' · ' + m); };
 
-/* 1 · seeded routine boots */
-ok(qa('.hcard').length === 12, '12 seeded routine habits');
-ok(/Fajr \(Farz\)/.test(qa('.hcard')[0].textContent), 'first card Fajr (Farz)');
-ok(/Sleep \(11 PM/.test(qa('.hcard')[11].textContent), 'last card Sleep');
-ok(qa('.newbad').length === 0, 'no NEW badges on seeded set');
-ok(qa('.hcard .cntwrap').length === 2, '2 count habits (morning + night study)');
-ok(qa('.hcard').some(c => /6×\/wk/.test(c.textContent)), 'school entries Mon-Sat label');
+/* 1 · coach mark + section label + time tags */
+ok(!q('#coach').hidden, 'coach mark shows on first run');
+q('#coachok').click();
+ok(q('#coach').hidden, 'coach dismisses');
+ok(/Today's habits · <b>12<\/b>/.test(q('#seclbl').innerHTML), 'section label w/ count');
+ok(/⏰7:00 AM/.test(qa('.hcard')[0].textContent), 'time tag 7:00 AM on Fajr card');
+ok(qa('.hcard .spill').length === 12, 'streak pills on all cards');
+ok(q('.hcard .spill').textContent.includes('0d'), 'pill shows 0d fresh');
+ok(q('#perf').hidden, 'perfect-day badge hidden initially');
 
-/* 2 · quick add on top */
+/* 2 · chronological sort: no-rem habit lands last */
 q('#qadd').value = 'Quran 4 pages';
 q('#qbtn').click();
-ok(qa('.hcard').length === 13, 'quick add → 13 cards');
-ok(qa('.newbad').length === 1, 'NEW badge only on fresh one');
+ok(qa('.hcard').length === 13, '13 cards');
+ok(/Quran 4 pages/.test(qa('.hcard')[12].textContent), 'no-reminder habit sorts last');
+ok(/Sleep \(11 PM/.test(qa('.hcard')[11].textContent), 'sleep stays 12th (23:00)');
 
-/* 3 · tick Fajr */
+/* 3 · tick + counter */
 qa('.hcard')[0].querySelector('.ckin').click();
-ok(qa('.hcard')[0].querySelector('.ckin').classList.contains('on'), 'Fajr check-in on');
-ok(q('.hbar').getAttribute('data-pct') === '8', 'progress 1/12 = 8%');
-
-/* 4 · morning study counter */
+ok(q('.hbar').getAttribute('data-pct') === '8', 'progress 8%');
 const cc = qa('.hcard').find(c => /Morning study/.test(c.textContent));
 cc.querySelector('[data-act=plus]').click();
 cc.querySelector('[data-act=plus]').click();
-ok(qa('.hcard').find(c => /Morning study/.test(c.textContent)).querySelector('.cn').textContent.trim() === '2/2 hrs', 'morning study 2/2 hrs');
+ok(qa('.hcard').find(c => /Morning study/.test(c.textContent)).querySelector('.cn').textContent.trim() === '2/2 hrs', '2/2 hrs');
 
-/* 5 · rows view */
-q('#viewbtn').click();
-ok(qa('.hrow').length === 13, 'rows view 13');
-q('#viewbtn').click();
-
-/* 6 · sheet */
+/* 4 · sheet: legend + tap-a-day */
 qa('.hcard')[0].querySelector('.hnm').click();
 ok(!q('#sheet').hidden, 'sheet opens');
-ok(/Area: 🕌 Deen/.test(q('#shbody').textContent), 'Fajr area Deen');
-ok(qa('#shbody .hm i').length > 0, 'heatmap cells');
-ok(qa('#shbody .dw').length === 7, '7 weekday bars');
+ok(q('#shbody .hmleg'), 'heatmap legend present');
+const cell = q('#shbody .hm i[data-st=miss]');
+ok(cell, 'miss cell carries data-st');
+cell.click();
+ok(q('#toast').classList.contains('on') && /Missed/.test(q('#toast').textContent), 'tap day → toast state');
+ok(qa('#shbody .dw').length === 7, 'weekday bars');
 q('#shclose').click();
 
-/* 7 · balance */
+/* 5 · balance: kpis + gauges + areas */
 q('#tabbal').click();
-ok(qa('#wheel path.sec').length === 7, 'wheel 7 sectors');
-ok(qa('#wheel text').length === 4, '4 active areas on wheel');
-ok(qa('#arearows .arow').length === 4, '4 area rows');
+ok(qa('#kpis .kpi').length === 3, '3 KPI bento cards');
+ok(/perfect days/.test(q('#kpis').textContent), 'perfect-days KPI');
 ok(qa('#gauges .gauge').length === 3, '3 gauges');
+ok(qa('#arearows .arow').length === 4, '4 area rows');
+ok(qa('#wheel path.sec').length === 7, 'wheel 7 sectors');
 
-/* 8 · scene + themes */
-q('#scenebtn').click(); ok(doc.body.classList.contains('dark'), 'dark on');
-q('#scenebtn').click(); ok(!doc.body.classList.contains('dark'), 'dark off');
+/* 6 · rows view + pills there too */
+q('#tabtoday').click();
+q('#viewbtn').click();
+ok(qa('.hrow').length === 13, 'rows view 13');
+ok(qa('.hrow .spill').length === 13, 'pills in rows view');
+ok(/⏰7:00 AM/.test(qa('.hrow')[0].textContent), 'time tag in rows');
+q('#viewbtn').click();
+
+/* 7 · scene + themes */
+q('#scenebtn').click(); ok(doc.body.classList.contains('dark'), 'dark');
+q('#scenebtn').click(); ok(!doc.body.classList.contains('dark'), 'light');
 q('#themebtn').click();
 ok(qa('#tpop .trow').length === 6, '6 colorways');
+q('#tpop [data-th=bubble]').click();
+ok(doc.body.getAttribute('data-theme') === 'bubble', 'bubble');
 q('#tpop [data-th=citrus]').click();
-ok(doc.body.getAttribute('data-theme') === 'citrus', 'citrus');
-
-/* 9 · home */
-q('#tabtoday').click();
-ok(!q('#todaysec').hidden, 'today tab');
 
 console.log('---');
 console.log('SMOKE FAILS:', fails.length ? fails : 'none');
