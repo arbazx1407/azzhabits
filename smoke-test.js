@@ -61,7 +61,7 @@ q('#shclose').click();
 
 /* stagger + regression on v8 features */
 ok(/--d/.test(qa('#habs .hcard')[0].getAttribute('style') || ''), 'stagger delay custom prop set');
-ok(qa('.pxhead svg').length === 2 && qa('.pxhead rect').length > 60, 'pixel headline still renders');
+ok(qa('.pxhead svg').length === 4 && qa('.pxhead rect').length > 60, 'pixel headlines still render (4 heads)');
 ok(!!q('#qclear') && !!q('#sharebtn'), 'v8 quick-clear + share still wired');
 const c0 = qa('.hcard')[0].querySelector('.hnm').textContent;
 qa('.hcard')[0].querySelector('.hnm').click();
@@ -283,6 +283,47 @@ ok(/body\.dark #bgpat\{background-image:radial-gradient\(rgba\(255,255,255/.test
 ok(/@keyframes blobBreath/.test(css) && /body::before\{animation:blobBreath/.test(css), 'color blobs breathe');
 ok(/@keyframes fxFloat/.test(css), 'deco float keyframes');
 ok(/prefers-reduced-motion/.test(css), 'reduced-motion still kills bg motion');
+/* ================= I · v14 reforms + font + bg life ================= */
+ok(qa('#px3 svg rect').length > 40 && qa('#px4 svg rect').length > 40, 'pixel arcade heads on review + balance');
+ok(/:focus-visible\{outline:3px/.test(css), 'global focus-visible reform');
+ok(/tabular-nums/.test(css) && /--fm:ui-monospace/.test(css), 'tabular nums + mono digit stack');
+ok(/body\[data-fs="l"\]\{zoom:1.09\}/.test(css) && /body\.no-motion /.test(css), 'text-size + motion prefs css');
+ok(/@keyframes patDrift/.test(css) && /@keyframes twinkle/.test(css), 'pattern drift + star twinkle');
+ok(/body\[data-tab="review"\]::before/.test(css), 'per-tab blob mood swap');
+ok(q('#aura') !== null && q('#aura').style.opacity !== '', 'progress aura reacts to day completion');
+ok(doc.body.getAttribute('data-tab') === 'today', 'body carries active tab for bg mood');
+
+/* settings sheet */
+q('#setbtn').click();
+ok(!q('#sheet').hidden && qa('#shbody .seg').length === 4, 'settings sheet with 4 preference segs');
+q('#stsnd [data-v="0"]').click();
+ok(JSON.parse(w.localStorage.getItem('azzhabits_v1')).snd === 0, 'sound pref persists off');
+q('#stfs [data-v="l"]').click();
+ok(doc.body.getAttribute('data-fs') === 'l', 'large text applies zoom');
+q('#stmo [data-v="1"]').click();
+ok(doc.body.classList.contains('no-motion'), 'motion-off class applied');
+q('#stmo [data-v="0"]').click();
+q('#stfs [data-v="m"]').click();
+q('#stsnd [data-v="1"]').click();
+ok(!doc.body.classList.contains('no-motion') && doc.body.getAttribute('data-fs') === 'm', 'prefs restore cleanly');
+ok(/Desktop keys/.test(q('#shbody').textContent), 'shortcut help listed in settings');
+q('#shclose').click();
+
+/* keyboard shortcuts */
+doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '2', bubbles: true }));
+ok(!q('#revsec').hidden && doc.body.getAttribute('data-tab') === 'review', 'key 2 switches to review');
+doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '1', bubbles: true }));
+ok(!q('#todaysec').hidden, 'key 1 back to today');
+doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '/', bubbles: true }));
+ok(!q('#srow').hidden && doc.activeElement === q('#sin'), 'slash opens + focuses search');
+q('#sin').value = '';
+q('#sin').dispatchEvent(new w.Event('input', { bubbles: true }));
+doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '2', bubbles: true }));
+q('#sin').dispatchEvent(new w.KeyboardEvent('keydown', { key: '3', bubbles: true }));
+ok(!q('#revsec').hidden && q('#balsec').hidden, 'keys ignored while typing in inputs');
+doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '1', bubbles: true }));
+q('#sclear').click();
+
 w.dispatchEvent(new w.Event('scroll'));
 setTimeout(() => {
   ok(/translateY/.test(q('#bgfx').style.transform || ''), 'parallax transform applied on scroll');
