@@ -216,6 +216,65 @@ ok(/7D/.test(qae('#shbody .rmstep.cur')[0].textContent), '7D is the current targ
 qe('#shclose').click();
 ok(qe('#sheet').hidden, 'streak sheet closes cleanly');
 
+/* ================= G · v12 R1/R2 applicable patterns ================= */
+/* search (R1+R2 search pill) */
+q('#searchbtn').click();
+ok(!q('#srow').hidden, 'search row opens from header');
+q('#sin').value = 'fajr';
+q('#sin').dispatchEvent(new w.Event('input', { bubbles: true }));
+ok(qa('#habs .hcard').length === 1 && /Fajr/.test(q('#habs').textContent), 'search filters today list');
+ok(/Search "fajr"/.test(q('#seclbl').textContent), 'section label shows search term');
+ok(qa('#schedrows .schrow').length === 1, 'schedule filtered by search too');
+q('#sin').value = 'zzzz';
+q('#sin').dispatchEvent(new w.Event('input', { bubbles: true }));
+ok(/No matches for/.test(q('#habs').textContent), 'search empty state with clear CTA');
+q('#habs [data-emp=clr]').click();
+ok(qa('#habs .hcard').length >= 10 && q('#sin').value === '', 'clear search restores list');
+q('#sclear').click();
+
+/* priority pills (R1 Important column) */
+q('#addbtn').click();
+ok(qa('#fpri button').length === 3, 'priority segmented control in form');
+q('#fpri [data-pri=high]').click();
+ok(q('#fpri [data-pri=high]').classList.contains('on'), 'priority selection toggles');
+q('#hform [name=nm]').value = 'Urgent thing';
+q('#hform').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+ok(/HIGH/.test(q('#habs').textContent), 'HIGH pill on new habit card');
+q('#tabrev').click();
+ok(qa('#rvhabs .stpill').some(p => p.textContent === 'HIGH'), 'report row carries HIGH pill');
+
+/* review area filter pill (R1 donut corner "All ▾") */
+ok(!!q('#rvfilt'), 'filter pill on overall progress card');
+q('#rvfilt').click();
+ok(!q('#rvpop').hidden && qa('#rvpop .rp').length === 8, 'filter pop lists All + 7 areas');
+q('#rvpop [data-rv=deen]').click();
+ok(q('#rvfilt').textContent === 'Deen', 'pill label reflects selection');
+ok(qa('#rvhabs .rvrow').length === 4, 'report filtered to deen habits');
+ok(qa('#rvareas .cpanel').length === 1, 'panels filtered to one area');
+q('#rvfilt').click();
+q('#rvpop [data-rv=all]').click();
+ok(qa('#rvhabs .rvrow').length >= 10, 'filter back to All');
+ok(qa('#bento .bspark polyline').length === 3, 'all three bento cards carry waves (R2)');
+
+/* bell badge (R1 bell) */
+const pendTxt = q('#belln').textContent;
+ok(/^\d+$/.test(pendTxt) && parseInt(pendTxt, 10) > 0, 'bell badge shows pending count');
+q('#bellbtn').click();
+ok(!q('#todaysec').hidden, 'bell jumps to today');
+ok(q('#schedcard').classList.contains('flash'), 'schedule card flashes on bell tap');
+
+/* desktop rail (R2 sidebar) */
+ok(qa('#rail .rb').length === 6, 'rail has 6 buttons');
+ok(qa('#rail .rb svg').length === 6, 'rail buttons carry icons');
+q('#rail [data-ract=balance]').click();
+ok(!q('#balsec').hidden && q('#rail [data-ract=balance]').classList.contains('on'), 'rail switches tabs + active state');
+q('#rail [data-ract=today]').click();
+
+/* css presence */
+ok(css.includes('@media (min-width:900px)') && css.includes('.rail{display:flex'), 'desktop rail media query');
+ok(/\.schrow\{background:color-mix/.test(css.replace(/\n/g, '')), 'schedule rows tinted by area (R2 time bars)');
+ok(/flashCard/.test(css), 'flash keyframes present');
+
 console.log('---');
 const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs);
 console.log('SMOKE FAILS:', fails.length ? fails : 'none');

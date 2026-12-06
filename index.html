@@ -491,6 +491,37 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
 .cpf{margin-top:7px;font:800 8.5px var(--f);color:var(--mut);display:flex;align-items:center;gap:5px}
 .cpf .ic{width:10px;height:10px}
 .bcell .bi{border-radius:999px}
+/* ---- v12 (R1 search/bell/filter pill · R2 rail + tinted time bars) ---- */
+.srow{display:flex;align-items:center;gap:8px;margin:0 0 10px;border:var(--bw) solid var(--bdc);
+  border-radius:999px;background:var(--card2);padding:8px 12px;box-shadow:var(--sh3)}
+.srow .sic{width:16px;height:16px;color:var(--mut);flex:none}
+.srow .sic svg{width:16px;height:16px}
+.srow input{flex:1;border:0;background:transparent;font:700 13px var(--f);color:var(--ink);outline:none;min-width:0}
+.hbtn{position:relative}
+.bbadge{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:999px;background:#f04a78;color:#fff;
+  border:2px solid var(--bdc);font:900 9px var(--f);display:grid;place-items:center;padding:0 3px}
+.fpill{margin-left:auto;border:var(--bw) solid var(--bdc);border-radius:999px;background:var(--acc);color:var(--acc-ink);
+  font:900 10px var(--f);padding:4px 10px;cursor:pointer;box-shadow:var(--sh3);flex:none}
+.rvpop{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.rvpop .rp{border:var(--bw) solid var(--bdc);border-radius:999px;background:var(--card2);color:var(--ink);
+  font:800 10.5px var(--f);padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rvpop .rp i{width:9px;height:9px;border-radius:99px;background:var(--rc,#ccc);border:2px solid var(--bdc)}
+.rvpop .rp.on{background:var(--acc);color:var(--acc-ink)}
+.schrow{background:color-mix(in srgb,var(--tc,#eee) 13%,var(--card2))}
+@keyframes flashCard{0%,100%{outline:0 solid transparent}30%{outline:4px solid var(--acc);outline-offset:3px}}
+#schedcard.flash{animation:flashCard 1.1s ease-out 2}
+.rail{display:none}
+@media (min-width:900px){
+  .dock{display:none}
+  .rail{display:flex;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:60;flex-direction:column;gap:9px;
+    background:var(--card);border:var(--bw) solid var(--bdc);border-radius:20px;padding:10px 8px;box-shadow:var(--sh)}
+  .rail .rb{width:44px;height:44px;border-radius:14px;border:var(--bw) solid var(--bdc);background:var(--card2);
+    color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh3)}
+  .rail .rb svg{width:19px;height:19px}
+  .rail .rb.on{background:var(--acc);color:var(--acc-ink)}
+  .rail .rb.fab2{background:var(--acc);color:var(--acc-ink)}
+  .rail .rb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shc)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
@@ -512,6 +543,8 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
   <header>
     <span class="blogo" id="blogo"></span>
     <span class="brand">Azz Habits</span>
+    <button class="hbtn" id="bellbtn" type="button" aria-label="Pending today"></button>
+    <button class="hbtn" id="searchbtn" type="button" aria-label="Search habits"></button>
     <button class="hbtn sp" id="viewbtn" type="button" aria-label="Switch view"></button>
     <button class="hbtn" id="themebtn" type="button" aria-label="Theme"></button>
     <button class="scene" id="scenebtn" type="button" aria-label="Dark mode">
@@ -532,6 +565,11 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
       <span class="knob"></span>
     </button>
   </header>
+  <div class="srow" id="srow" hidden>
+    <span class="sic" id="sic"></span>
+    <input id="sin" type="text" placeholder="Search habits" maxlength="40" aria-label="Search habits">
+    <button class="qclear" id="sclear" type="button" aria-label="Clear search"></button>
+  </div>
   <div class="tpop card" id="tpop" hidden></div>
 
   <section id="todaysec">
@@ -580,6 +618,12 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
             <button type="button" data-ty="yesno" class="on">✓ Yes / No</button>
             <button type="button" data-ty="count"># Count target</button>
           </div>
+          <div class="flbl">Priority</div>
+          <div class="seg" id="fpri">
+            <button type="button" data-pri="low">Low</button>
+            <button type="button" data-pri="med" class="on">Medium</button>
+            <button type="button" data-pri="high">High</button>
+          </div>
           <div class="frow" id="fgoalrow" hidden>
             <input type="number" name="goal" min="1" max="999" placeholder="Daily target (e.g. 4)">
           </div>
@@ -625,7 +669,9 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
       <div class="wkdays" id="wkdays"></div>
     </section>
     <section class="card">
-      <div class="btitle"><span id="bt7"></span> Overall progress</div>
+      <div class="btitle"><span id="bt7"></span> Overall progress
+        <button class="fpill" id="rvfilt" type="button">All</button></div>
+      <div class="rvpop" id="rvpop" hidden></div>
       <div class="donutwrap">
         <div class="donut">
           <svg id="donutsvg" viewBox="0 0 120 120" aria-hidden="true"></svg>
@@ -669,6 +715,14 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
   <button class="tb" id="tabrev" type="button">Review</button>
   <button class="tb" id="tabbal" type="button">Balance</button>
   <button class="fab" id="addbtn" type="button" aria-label="New habit"></button>
+</div>
+<div class="rail" id="rail" aria-label="Quick nav">
+  <button class="rb" data-ract="today" type="button" aria-label="Today"></button>
+  <button class="rb" data-ract="review" type="button" aria-label="Review"></button>
+  <button class="rb" data-ract="balance" type="button" aria-label="Balance"></button>
+  <button class="rb" data-ract="badges" type="button" aria-label="Badges"></button>
+  <button class="rb" data-ract="theme" type="button" aria-label="Theme"></button>
+  <button class="rb fab2" data-ract="add" type="button" aria-label="New habit"></button>
 </div>
 <div class="sheetbg" id="sheetbg" hidden></div>
 <div class="sheet" id="sheet" hidden>
@@ -723,7 +777,9 @@ var IC={
   ard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.7 6.8-3.9M8.4 13.3l6.8 3.9"/></svg>',
   medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.5"/><path d="m9.5 9.5-3-6h11l-3 6"/><path d="m12 12 .9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.1l2-.3Z"/></svg>',
-  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1.5"/><path d="M5.5 12.5V20h13v-7.5M12 8.5V20"/><path d="M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5H12Zm0 0s1.2-4.5 3.6-4.5a2.25 2.25 0 0 1 0 4.5H12Z"/></svg>'};
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1.5"/><path d="M5.5 12.5V20h13v-7.5M12 8.5V20"/><path d="M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5H12Zm0 0s1.2-4.5 3.6-4.5a2.25 2.25 0 0 1 0 4.5H12Z"/></svg>',
+  srch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5Z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>'};
 var FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>';
 function fmt12(hm){var p=String(hm).split(":"),h=+p[0],m=p[1];var ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap;}
 /* ---- Slicons/Onyx-style line icon library (stroke, 24 box) ---- */
@@ -835,6 +891,9 @@ var SPECKS=(function(){var a=[],sd=7;function rr(){sd=(sd*16807)%2147483647;retu
   return a;})();
 
 var chip="active", editId=null, fColor=COLS[0], fType="yesno", fDays=[], fArea="health", fIco="star", celeb="";
+var QUERY="", fPri="med", REVAREA="all";
+var PRIP={low:["LOW","#cbd5e1","#111"],med:["MED","#ffd91c","#111"],high:["HIGH","#f04a78","#fff"]};
+function priPill(h){var p=PRIP[h.pri||"med"];return '<span class="stpill" style="--spc:'+p[1]+';--spi:'+p[2]+'">'+p[0]+'</span>';}
 var VIEW="cards";try{VIEW=localStorage.getItem("azzh_view")==="rows"?"rows":"cards";}catch(e){}
 var TAB="today";
 
@@ -884,6 +943,7 @@ function load(){
     if(!h.area)h.area="health";
     if(!h.ico)h.ico=EMO2ICO[h.emo]||"star";
     if(!h.pzs)h.pzs=[];
+    if(!h.pri)h.pri="med";
   });
   if(!s.seeded&&!s.habits.length){
     s.habits=seedHabits();s.seeded=1;
@@ -932,8 +992,8 @@ function strength(h){
   }
   return Math.min(1,s);
 }
-function streak(h){
-  var n=0,d=new Date(),g=0;
+function streakFrom(h,ds0){
+  var n=0,d=new Date(ds0+"T00:00:00"),g=0;
   if(isDue(h,iso(d))&&!doneOn(h,iso(d)))d.setDate(d.getDate()-1);
   while(g++<4000){
     var ds=iso(d);
@@ -942,6 +1002,7 @@ function streak(h){
   }
   return n;
 }
+function streak(h){return streakFrom(h,today());}
 function bestStreak(h){
   var best=0,run=0;
   var back=new Date();back.setDate(back.getDate()-729);
@@ -1070,6 +1131,9 @@ function render(){
   var dayN=Math.max(1,Math.floor((Date.now()-firstCr)/864e5)+1);
   $("gmeta").innerHTML='Day <b>'+dayN+'</b><i></i><b>'+ac.length+'</b> habits<i></i><b>'+
     Math.round(avg*100)+'%</b> strength<i></i><b>'+flames+'</b> on fire';
+  var pend=dt.filter(function(h){return !doneOn(h,today());}).length;
+  var bn=$("belln");
+  if(bn){bn.hidden=!pend;bn.textContent=pend;}
   $("hstats").innerHTML=
     '<span class="hst">Today <b>'+dn+"/"+dt.length+'</b></span>'+
     '<span class="hst">Strength <b>'+Math.round(avg*100)+'%</b></span>'+
@@ -1077,7 +1141,10 @@ function render(){
   $("perf").hidden=!(dt.length&&dn===dt.length);
   var lbl=chip==="arch"?"Archived":chip==="done"?"Done today":chip==="off"?"Not due today":"Today's habits";
   var nl=chip==="arch"?S.habits.filter(function(h){return h.arch;}).length:chip==="done"?dn:chip==="off"?ac.filter(function(h){return !isDue(h,today());}).length:ac.length;
-  $("seclbl").innerHTML=lbl+' · <b>'+nl+'</b>';
+  if(QUERY)nl=S.habits.filter(function(h){
+    var base=chip==="arch"?!!h.arch:chip==="done"?(isDue(h,today())&&doneOn(h,today())):chip==="off"?!isDue(h,today()):!h.arch;
+    return base&&h.nm.toLowerCase().indexOf(QUERY)>=0;}).length;
+  $("seclbl").innerHTML=(QUERY?'Search "'+esc(QUERY)+'" · ':'')+lbl+' · <b>'+nl+'</b>';
   renderChips();renderHabs();
   if(TAB==="today")renderSched();
   if(TAB==="balance")renderBalance();
@@ -1141,6 +1208,7 @@ function renderHabs(){
     list=list.filter(function(h){return isDue(h,today());})
       .concat(list.filter(function(h){return !isDue(h,today());}));
   }
+  if(QUERY)list=list.filter(function(h){return h.nm.toLowerCase().indexOf(QUERY)>=0;});
   /* manual order (seed is chronological; reorder via sheet arrows) */
   if(!list.length){
     box.innerHTML='<div class="card emptybox">'+emptyHTML()+'</div>';
@@ -1174,6 +1242,7 @@ function renderHabs(){
         '<div class="hchead"><span class="htile">'+iconSVG(h.ico)+'</span>'+
         '<span class="hnm" data-act="open">'+esc(h.nm)+'</span>'+
         '<span class="hbadges">'+(isNew?'<span class="newbad">NEW</span>':'')+(pz?'<span class="ppill">PAUSED</span>':'')+
+        (h.pri!=="med"?priPill(h):"")+
         '<span class="spill'+(sk>=3?" hot":"")+'">'+FLAME+sk+'d</span></span></div>'+
         miniHeat(h)+
         '<div class="hmeta"><span>'+(h.rem?'<span class="ttag">'+iconSVG("clock")+fmt12(h.rem)+'</span> · ':'')+schedLbl(h)+'</span><span>'+Math.round(st*100)+'%</span></div>'+foot;
@@ -1191,6 +1260,7 @@ function renderHabs(){
       el.innerHTML='<span class="etile">'+iconSVG(h.ico)+'</span>'+
         '<div class="mid"><div class="nm" data-act="open">'+esc(h.nm)+(isNew?' <span class="newbad">NEW</span>':'')+'</div>'+
         '<div class="mt"><span>'+(h.rem?'<span class="ttag">'+iconSVG("clock")+fmt12(h.rem)+'</span> · ':'')+schedLbl(h)+(pz?' · <span class="ppill">PAUSED</span>':'')+'</span>'+
+        (h.pri!=="med"?priPill(h):"")+
         '<span class="spill'+(sk>=3?" hot":"")+'">'+FLAME+sk+'d</span>'+
         '<span>'+Math.round(st*100)+'%</span></div></div>'+right;
     }
@@ -1247,6 +1317,7 @@ function renderSched(){
   renderWeekStrip();
   var ds=schedDay||today(),isT=ds===today();
   var list=activeHabits().filter(function(h){return isDue(h,ds);});
+  if(QUERY)list=list.filter(function(h){return h.nm.toLowerCase().indexOf(QUERY)>=0;});
   list.sort(function(a,b){return (a.rem||"99:99").localeCompare(b.rem||"99:99");});
   var box=$("schedrows");
   if(!list.length){
@@ -1277,7 +1348,7 @@ function renderSched(){
       right='<span class="sst '+(d?"done":ds<today()?"miss":"wait")+'">'+(d?"DONE":ds<today()?"MISSED":"DUE")+'</span>';
     }
     el.innerHTML='<span class="tm">'+(hh.rem?fmt12(hh.rem):"ANY")+'</span>'+
-      '<span class="snm" data-act="open">'+esc(hh.nm)+'</span>'+right;
+      '<span class="snm" data-act="open">'+esc(hh.nm)+'</span>'+(hh.pri!=="med"?priPill(hh):"")+right;
     if(isT)bindCommon(el,hh);
     wrap.appendChild(el);
   });
@@ -1389,6 +1460,7 @@ function renderReview(){
   $("wklbl").textContent=F(m)+" – "+F(m2)+(WK===0?" · this week":"");
   if(WK>=0)$("wknext").setAttribute("disabled","");else $("wknext").removeAttribute("disabled");
   var r=wkRate(WK),pr=wkRate(WK-1);
+  var AH=activeHabits().filter(function(h){return REVAREA==="all"||(h.area||"health")===REVAREA;});
   $("wkdm").innerHTML=dmSVG(String(Math.round(r*100)),true);
   var dlt=Math.round((r-pr)*100);
   $("wkdelta").innerHTML=(dlt>0?'<span class="trendup">▲</span> +':dlt<0?'<span class="trenddn">▼</span> −':'<span class="trendfl">•</span> ')+Math.abs(dlt)+' pts vs last week';
@@ -1396,7 +1468,7 @@ function renderReview(){
   for(var i=0;i<7;i++){
     var d=new Date(m);d.setDate(d.getDate()+i);var ds=iso(d);
     var due=0,done=0;
-    activeHabits().forEach(function(h){if(isDue(h,ds)){due++;if(doneOn(h,ds))done++;}});
+    AH.forEach(function(h){if(isDue(h,ds)){due++;if(doneOn(h,ds))done++;}});
     var pc=due?done/due:0,now=ds===today();
     bars+='<div class="wkd'+(now?" now":"")+'"><div class="b"><i style="height:'+Math.round(pc*100)+'%"></i></div><span>'+DOWL[d.getDay()].slice(0,2)+'</span></div>';
   }
@@ -1410,21 +1482,33 @@ function renderReview(){
     dueW+=ddue;doneW+=ddone;
     if(dsw<=today())missW+=ddue-ddone;else remW+=ddue;
   }
-  var pzW=activeHabits().filter(function(h){return isPausedNow(h);}).length;
-  var fire=activeHabits().filter(function(h){return streak(h)>=3;}).length;
+  var pzW=AH.filter(function(h){return isPausedNow(h);}).length;
+  var fire=AH.filter(function(h){return streak(h)>=3;}).length;
   var c30=0,d30=0;
   for(var i30=0;i30<30;i30++){
     var ds30=dayShift(i30);
-    activeHabits().forEach(function(h){if(dueOn(h,ds30)){d30++;c30+=Math.min(1,valOf(h,ds30));}});
+    AH.forEach(function(h){if(dueOn(h,ds30)){d30++;c30+=Math.min(1,valOf(h,ds30));}});
   }
+  var fireV=[],chkV=[];
+  for(var i7b=6;i7b>=0;i7b--){
+    var ds7b=dayShift(i7b);
+    fireV.push(AH.filter(function(h){return streakFrom(h,ds7b)>=3;}).length);
+    var cc=0;AH.forEach(function(h){cc+=valOf(h,ds7b);});chkV.push(cc);
+  }
+  function normV(v){var mx=Math.max.apply(null,v.concat([1]));return v.map(function(x){return x/mx;});}
   $("bento").innerHTML=
     '<div class="bnc" style="--bc:#8b9cf6"><span class="bni">'+iconSVG("clip")+'</span><div class="bnl">This week</div>'+
     '<div class="bnv">'+doneW+'<small>/'+dueW+' checks</small></div>'+sparkSVG(rates7())+
     '<div class="bdelta">'+(dlt>=0?"+":"−")+Math.abs(dlt)+' pts vs last wk</div></div>'+
     '<div class="bnc" style="--bc:var(--acc)"><span class="bni">'+iconSVG("flame")+'</span><div class="bnl">On fire</div>'+
-    '<div class="bnv">'+fire+'<small> streaks 3d+</small></div></div>'+
+    '<div class="bnv">'+fire+'<small> streaks 3d+</small></div>'+sparkSVG(normV(fireV))+'</div>'+
     '<div class="bnc" style="--bc:#34d399"><span class="bni">'+IC.check+'</span><div class="bnl">30-day rate</div>'+
-    '<div class="bnv">'+(d30?Math.round(c30/d30*100):0)+'<small>% of '+d30+'</small></div></div>';
+    '<div class="bnv">'+(d30?Math.round(c30/d30*100):0)+'<small>% of '+d30+'</small></div>'+sparkSVG(normV(chkV))+'</div>';
+  $("rvfilt").textContent=REVAREA==="all"?"All":((AREAS.filter(function(a){return a.id===REVAREA;})[0]||{}).n||"All");
+  $("rvpop").innerHTML='<button class="rp'+(REVAREA==="all"?" on":"")+'" type="button" data-rv="all" style="--rc:var(--mut)"><i></i>All</button>'+
+    AREAS.map(function(a){
+      return '<button class="rp'+(REVAREA===a.id?" on":"")+'" type="button" data-rv="'+a.id+'" style="--rc:'+a.c+'"><i></i>'+a.n+'</button>';
+    }).join("");
   var CIRC=2*Math.PI*44,off=0,dsg="";
   dsg+='<circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="13"/>';
   [["#14b8a6",doneW],["#f04a78",missW],["var(--acc)",remW]].forEach(function(sg){
@@ -1443,7 +1527,7 @@ function renderReview(){
     '<div class="dstat"><b>'+missW+'</b><span>missed</span></div>'+
     '<div class="dstat"><b>'+pzW+'</b><span>paused</span></div>';
   var rows="";
-  activeHabits().forEach(function(h){
+  AH.forEach(function(h){
     var due=0,sc=0,cells="";
     for(var i2=0;i2<7;i2++){
       var d2=new Date(m);d2.setDate(d2.getDate()+i2);var ds2=iso(d2);
@@ -1460,6 +1544,7 @@ function renderReview(){
     rows+='<div class="rvrow" style="--hc:'+h.col+'"><span class="ric">'+iconSVG(h.ico)+'</span>'+
       '<span class="rnm">'+esc(h.nm)+'</span>'+
       '<span class="rvcells">'+cells+'</span>'+
+      (h.pri!=="med"?priPill(h):"")+
       '<span class="stpill" style="--spc:'+stt2[1]+';--spi:'+stt2[2]+'">'+stt2[0]+'</span>'+
       '<span class="ppillbar"><i style="width:'+pctv+'%"></i></span>'+
       '<span class="rvpct">'+pctv+'%</span></div>';
@@ -1467,7 +1552,7 @@ function renderReview(){
   $("rvhabs").innerHTML=rows||'<div class="empty">No active habits.</div>';
   var areas="",ci2=0;
   AREAS.forEach(function(a,ai3){
-    var hs=activeHabits().filter(function(h){return (h.area||"health")===a.id;});
+    var hs=AH.filter(function(h){return (h.area||"health")===a.id;});
     if(!hs.length)return;
     ci2++;
     var due=0,sc2=0,bs2=0;
@@ -1510,6 +1595,9 @@ function setTab(t){
   $("tabtoday").classList.toggle("on",t==="today");
   $("tabrev").classList.toggle("on",t==="review");
   $("tabbal").classList.toggle("on",t==="balance");
+  Array.prototype.forEach.call(document.querySelectorAll("#rail .rb"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-ract")===t);
+  });
   if(t==="balance")renderBalance();
   if(t==="review")renderReview();
   try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){}
@@ -1736,6 +1824,9 @@ function emptySVG(kind){
     '<path d="M48 54h20" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/></svg>';
 }
 function emptyHTML(){
+  if(QUERY)return emptySVG("none")+'<div class="etitle">No matches for "'+esc(QUERY)+'"</div>'+
+    '<div class="esub">Try a different spelling, or clear the search to see everything.</div>'+
+    '<div class="eact"><button class="btn pri" type="button" data-emp="clr">Clear search</button></div>';
   if(chip==="arch")return emptySVG("arch")+'<div class="etitle">Nothing archived</div>'+
     '<div class="esub">Habits you archive rest here — history stays safe, nothing gets deleted.</div>';
   if(chip==="done")return emptySVG("rest")+'<div class="etitle">No ticks yet today</div>'+
@@ -1871,13 +1962,16 @@ function renderFormBits(){
   Array.prototype.forEach.call($("ftype").querySelectorAll("button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-ty")===fType);
   });
+  Array.prototype.forEach.call($("fpri").querySelectorAll("button"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-pri")===fPri);
+  });
 }
 function openForm(on){
   $("fwrap").style.display=on?"block":"none";
   if(on){var x=$("hform").querySelector('[name=nm]');if(x)x.focus();}
 }
 $("addbtn").onclick=function(){
-  editId=null;fColor=COLS[0];fType="yesno";fDays=[];fArea="health";fIco="star";
+  editId=null;fColor=COLS[0];fType="yesno";fDays=[];fArea="health";fIco="star";fPri="med";
   var f=$("hform");f.reset();$("fsubmit").textContent="Add habit";
   renderFormBits();openForm(true);
   if(TAB!=="today")setTab("today");
@@ -1908,8 +2002,12 @@ $("ftype").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-ty]"):null;
   if(!b)return;fType=b.getAttribute("data-ty");renderFormBits();
 });
+$("fpri").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-pri]"):null;
+  if(!b)return;fPri=b.getAttribute("data-pri");renderFormBits();
+});
 function startEdit(h){
-  editId=h.id;fColor=h.col;fType=h.type;fDays=(h.days||[]).slice();fArea=h.area||"health";fIco=h.ico||"star";
+  editId=h.id;fColor=h.col;fType=h.type;fDays=(h.days||[]).slice();fArea=h.area||"health";fIco=h.ico||"star";fPri=h.pri||"med";
   var f=$("hform");
   f.querySelector('[name=nm]').value=h.nm;
   f.querySelector('[name=unit]').value=h.unit||"";
@@ -1936,7 +2034,7 @@ $("hform").onsubmit=function(e){
     var h=null;
     S.habits.forEach(function(x){if(x.id===editId)h=x;});
     if(h){
-      h.nm=nm2;h.ico=fIco;h.col=fColor;h.type=fType;h.days=fDays.slice();h.rem=rem;h.area=fArea;
+      h.nm=nm2;h.ico=fIco;h.col=fColor;h.type=fType;h.days=fDays.slice();h.rem=rem;h.area=fArea;h.pri=fPri;
       if(fType==="count"){
         h.goal=parseInt(f.querySelector('[name=goal]').value,10)||h.goal||5;
         h.unit=f.querySelector('[name=unit]').value.trim()||h.unit||"×";
@@ -1944,7 +2042,7 @@ $("hform").onsubmit=function(e){
     }
     editId=null;
   }else{
-    var nh={id:uid(),nm:nm2,ico:fIco,col:fColor,type:fType,days:fDays.slice(),rem:rem,arch:false,cr:Date.now(),area:fArea};
+    var nh={id:uid(),nm:nm2,ico:fIco,col:fColor,type:fType,days:fDays.slice(),rem:rem,arch:false,cr:Date.now(),area:fArea,pri:fPri};
     if(fType==="count"){
       nh.goal=parseInt(f.querySelector('[name=goal]').value,10)||5;
       nh.unit=f.querySelector('[name=unit]').value.trim()||"×";
@@ -2183,12 +2281,46 @@ $("qclear").innerHTML=IC.x;
 $("sharebtn").innerHTML=IC.share+"Share card";
 updateBadgesBtn();
 $("badgesbtn").onclick=openBadges;
+$("searchbtn").innerHTML=IC.srch;
+$("sic").innerHTML=IC.srch;
+$("sclear").innerHTML=IC.x;
+$("bellbtn").innerHTML=IC.bell+'<span class="bbadge" id="belln" hidden></span>';
+$("searchbtn").onclick=function(){
+  $("srow").hidden=!$("srow").hidden;
+  if(!$("srow").hidden)$("sin").focus();
+};
+$("sin").addEventListener("input",function(){QUERY=this.value.trim().toLowerCase();render();});
+$("sclear").onclick=function(){QUERY="";$("sin").value="";render();$("sin").focus();};
+$("bellbtn").onclick=function(){
+  setTab("today");
+  var sc=$("schedcard");
+  sc.classList.remove("flash");void sc.offsetWidth;sc.classList.add("flash");
+  try{window.scrollTo({top:sc.offsetTop-80,behavior:"smooth"});}catch(e){}
+};
+$("rvfilt").onclick=function(){$("rvpop").hidden=!$("rvpop").hidden;};
+$("rvpop").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-rv]"):null;if(!b)return;
+  REVAREA=b.getAttribute("data-rv");$("rvpop").hidden=true;renderReview();
+});
+var RAILI={today:"cal",review:"clip",balance:"pie",badges:"medal",theme:"pal",add:"plus"};
+Array.prototype.forEach.call(document.querySelectorAll("#rail .rb"),function(b){
+  b.innerHTML=IC[RAILI[b.getAttribute("data-ract")]];
+});
+$("rail").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-ract]"):null;if(!b)return;
+  var k=b.getAttribute("data-ract");
+  if(k==="add")$("addbtn").click();
+  else if(k==="badges")openBadges();
+  else if(k==="theme")$("themebtn").click();
+  else setTab(k);
+});
 $("habs").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-emp]"):null;if(!b)return;
   var k=b.getAttribute("data-emp");
   if(k==="add"){$("addbtn").click();}
   else if(k==="active"){chip="active";render();}
   else if(k==="onb"){startOnboarding();}
+  else if(k==="clr"){QUERY="";var si=$("sin");if(si)si.value="";render();}
 });
 $("blogo").innerHTML=iconSVG("flame");
 $("bt1").innerHTML=iconSVG("target");
