@@ -61,3 +61,9 @@ Refs live in /home/user/uploads/ (Screenshot_2026-12-05-22-*). Neo-brutal base: 
 - R9 wellness trio: colored header band per screen; week strip = day letter + date in circle, active = dark circle + ring; capsule (fully-rounded) vertical bars alternating tints + value on top + dashed target line; solid pill dock w/ icon row.
 - v15 applied: Review line chart (7/14/30 pill toggle, teal gradient area, node dots); Review 6-week capsule bars (current hatched + pts tag + dashed avg); week strip restyled to circle-date chips + completion dot; Today stickers (folded GOAL! note + starburst "N DONE", live from render); LCD 7-seg live clock in schedule header (seg7SVG, 1s tick, skips hidden doc); Review countdown tiles "Week resets in N D"; .seg global pill restyle (active = ink); footrow = squircle icon buttons + micro labels; dock = solid acc pill w/ ink active; pxhead tinted bands per tab.
 - Rules added: charts are hand-rolled SVG (no libs, offline-safe); highlight = hatch not color-swap; every chart carries its own axis labels + avg/target line; stickers/deco never intercept pointer.
+
+## v16 — BRAND / LOGO WAVE (2026-12-06)
+- Logo language: black squircle + 8-bit amber flame (#f59e0b family) + white spark pixels + pixel-font wordmark. Flat vector, no gradients.
+- Icon derivation rule: crop artwork bbox -> square-pad with inner fill (#111) -> outside-rounded-corner pixels = inner fill (keeps ring as inscribed outline) -> LANCZOS downscale; maskable = 80% safe-zone inset on solid fill.
+- In-app placement: onboarding hero img (92px, radius 22, soft shadow) ABOVE pixel head; favicon/apple/manifest all point at derived set; manifest theme_color = brand amber.
+- Rule: brand assets live in assets/ (logo master) + repo root (icon set); sw precache keeps icon-192 only, rest runtime-cached.
