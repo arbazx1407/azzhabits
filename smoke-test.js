@@ -346,11 +346,28 @@ ok(/\.seg\{border-radius:999px/.test(css) && /\.seg button\.on\{background:var\(
 ok(/\.dock\{background:var\(--acc\)/.test(css), 'dock pill tinted like ref');
 ok(/\.pxhead\{background:color-mix/.test(css) && /body\[data-tab="review"\] \.pxhead/.test(css), 'tinted pixel-head bands per tab');
 
+/* ================= K · v16 brand wave (logo + icons + manifest + sw) ================= */
+const OB = mkdom({ habits: [], seeded: 1 });
+{
+  const onb = OB.doc.querySelector('.oblogo');
+  ok(!!onb, 'onboarding shows brand logo hero');
+  ok(onb && /assets\/logo-azzx1427\.png$/.test(onb.getAttribute('src')||''), 'oblogo src = assets/logo-azzx1427.png');
+  ok(/\.oblogo\{display:block;width:92px;height:92px/.test(html), 'oblogo css squircle 92px');
+  const sw = fs.readFileSync('/home/user/Azz_Habits/sw.js','utf8');
+  ok(/azzhabits-v16/.test(sw), 'service worker cache = azzhabits-v16');
+  const mf = fs.readFileSync('/home/user/Azz_Habits/manifest.webmanifest','utf8');
+  ok(/"theme_color": "#f59e0b"/.test(mf), 'manifest theme_color = brand amber');
+  ['icon-32.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','assets/logo-azzx1427.png'].forEach(f=>{
+    ok(fs.existsSync('/home/user/Azz_Habits/'+f) && fs.statSync('/home/user/Azz_Habits/'+f).size>400, 'brand asset present: '+f);
+  });
+  ok(/<link rel="icon" href="icon-192.png">/.test(html), 'favicon wired to icon-192');
+}
+
 w.dispatchEvent(new w.Event('scroll'));
 setTimeout(() => {
   ok(/translateY/.test(q('#bgfx').style.transform || ''), 'parallax transform applied on scroll');
   console.log('---');
-  const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs);
+  const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs, OB.errs);
   console.log('SMOKE FAILS:', fails.length ? fails : 'none');
   console.log('ERRORS:', allErrs.length ? allErrs : 'none');
   process.exit(fails.length || allErrs.length ? 1 : 0);

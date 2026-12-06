@@ -467,6 +467,7 @@ form.addf input[type=text],form.addf input[type=time],form.addf input[type=numbe
 .bcell.lock .bi{background:var(--card);color:var(--mut)}
 .bcell.got{animation:popIn .3s ease-out backwards}
 .obwrap{padding:2px 0 4px}
+.oblogo{display:block;width:92px;height:92px;border-radius:22px;margin:0 auto 12px;box-shadow:0 8px 22px rgba(0,0,0,.30)}
 .obdots{display:flex;gap:7px;justify-content:center;margin:0 0 12px}
 .obdots i{width:9px;height:9px;border-radius:99px;background:var(--line);border:2px solid var(--bdc);transition:.25s}
 .obdots i.on{width:26px;background:var(--acc)}
@@ -2109,6 +2110,7 @@ function renderOnb(){
   var t="";
   if(obStep===1){
     t='<div class="obwrap">'+obDots()+
+      '<img class="oblogo" src="assets/logo-azzx1427.png" alt="azzx1427" width="92" height="92">'+
       '<div class="obhead" id="obh1"></div>'+
       '<div class="obsub">Loop-style strength engine — streaks, heatmaps, life balance, weekly review. Everything stays offline on this device.</div>'+
       '<div class="obact"><button class="btn pri" id="obnext" type="button">Start setup</button>'+
