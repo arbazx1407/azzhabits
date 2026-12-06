@@ -275,8 +275,20 @@ ok(css.includes('@media (min-width:900px)') && css.includes('.rail{display:flex'
 ok(/\.schrow\{background:color-mix/.test(css.replace(/\n/g, '')), 'schedule rows tinted by area (R2 time bars)');
 ok(/flashCard/.test(css), 'flash keyframes present');
 
-console.log('---');
-const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs);
-console.log('SMOKE FAILS:', fails.length ? fails : 'none');
-console.log('ERRORS:', allErrs.length ? allErrs : 'none');
-process.exit(fails.length || allErrs.length ? 1 : 0);
+/* ================= H · v13 background system ================= */
+ok(!!q('#bgpat'), 'pattern layer present');
+ok(qa('#bgfx .fx').length === 6 && qa('#bgfx .fx svg').length === 6, 'six floating deco shapes with svg art');
+ok(/body\[data-theme=bubble\] #bgpat/.test(css) && /body\[data-theme=grape\] #bgpat/.test(css) && /body\[data-theme=paper\] #bgpat/.test(css), 'per-theme pattern variants');
+ok(/body\.dark #bgpat\{background-image:radial-gradient\(rgba\(255,255,255/.test(css), 'dark mode starfield pattern');
+ok(/@keyframes blobBreath/.test(css) && /body::before\{animation:blobBreath/.test(css), 'color blobs breathe');
+ok(/@keyframes fxFloat/.test(css), 'deco float keyframes');
+ok(/prefers-reduced-motion/.test(css), 'reduced-motion still kills bg motion');
+w.dispatchEvent(new w.Event('scroll'));
+setTimeout(() => {
+  ok(/translateY/.test(q('#bgfx').style.transform || ''), 'parallax transform applied on scroll');
+  console.log('---');
+  const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs);
+  console.log('SMOKE FAILS:', fails.length ? fails : 'none');
+  console.log('ERRORS:', allErrs.length ? allErrs : 'none');
+  process.exit(fails.length || allErrs.length ? 1 : 0);
+}, 150);
