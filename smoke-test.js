@@ -324,6 +324,28 @@ ok(!q('#revsec').hidden && q('#balsec').hidden, 'keys ignored while typing in in
 doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: '1', bubbles: true }));
 q('#sclear').click();
 
+/* ================= J · v15 charts + widgets ================= */
+q('#tabrev').click();
+ok(q('#linechart svg polyline') !== null && q('#linechart defs linearGradient') !== null, 'line chart w/ gradient area fill');
+ok(qa('#linechart circle.lcnode').length === 7, '7 node dots at 7d range');
+q('#lrseg [data-lr="30"]').click();
+ok(qa('#linechart circle.lcnode').length === 30, 'range toggle rebuilds 30 nodes');
+ok(q('#lrseg [data-lr="30"]').classList.contains('on'), 'range pill active state');
+q('#lrseg [data-lr="7"]').click();
+ok(qa('#barschart .cb').length === 6, 'six week capsule bars');
+ok(qa('#barschart .cb.hatch').length === 1, 'current week hatched');
+ok(q('#barschart .cbavg') !== null, 'dashed average line');
+ok(/Week resets in/.test(q('#dtiles').textContent) && qa('#dtiles .dtile').length >= 1, 'countdown digit tiles');
+q('#tabtoday').click();
+ok(qa('#wkstrip .wsd b').length === 7 && qa('#wkstrip .wsd i').length === 7, 'week chips: circle dates + completion dots');
+ok(/GOAL!/.test(q('#stickgoal').textContent) && /\d+\/\d+ today/.test(q('#goaltxt').textContent), 'folded goal sticker live');
+ok(/DONE/.test(q('#burstown').textContent) && q('.stick.burst polygon') !== null, 'starburst sticker with count');
+ok(qa('#lcdclock svg rect').length >= 10, 'LCD 7-seg clock rendered');
+ok(qa('.footrow .fbtn i').length === 6 && qa('.footrow .fbtn span').length === 6, 'squircle icon buttons in footer');
+ok(/\.seg\{border-radius:999px/.test(css) && /\.seg button\.on\{background:var\(--line2\)/.test(css), 'pill segmented control restyle');
+ok(/\.dock\{background:var\(--acc\)/.test(css), 'dock pill tinted like ref');
+ok(/\.pxhead\{background:color-mix/.test(css) && /body\[data-tab="review"\] \.pxhead/.test(css), 'tinted pixel-head bands per tab');
+
 w.dispatchEvent(new w.Event('scroll'));
 setTimeout(() => {
   ok(/translateY/.test(q('#bgfx').style.transform || ''), 'parallax transform applied on scroll');
