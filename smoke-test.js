@@ -1,4 +1,4 @@
-/* Azz Habits v17 (start-fresh-from-today + erase-all, backup-first) — jsdom smoke */
+/* Azz Habits v18 (tasks + sub-tasks surface, oled theme, rAF-coalesced render) — jsdom smoke */
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync('/home/user/Azz_Habits/index.html', 'utf8');
@@ -41,7 +41,7 @@ ok(/\.bpop/.test(css) && /\.bgrid/.test(css) && /\.pchip/.test(css), 'badge + on
 ok(!!q('#badgesbtn') && /Badges/.test(q('#badgesbtn').textContent), 'badges button in footer row');
 q('#badgesbtn').click();
 ok(!q('#sheet').hidden, 'badges sheet opens');
-ok(qa('.bcell').length === 12, '12 badge cells rendered');
+ok(qa('.bcell').length === 15, '15 badge cells rendered');
 ok(qa('.bcell.lock').length > 0, 'locked badges shown dashed');
 ok(/earned/.test(q('#shbody').textContent), 'badge stats block present');
 q('#shclose').click();
@@ -124,7 +124,7 @@ qd('#obname').dispatchEvent(new D.w.Event('input', { bubbles: true }));
 qad('.pchip')[0].click();
 ok(!qd('#obnext').hasAttribute('disabled'), 're-select re-enables next');
 qd('#obnext').click();
-ok(qad('.thb').length === 6, 'step 3: 6 theme tiles');
+ok(qad('.thb').length === 7, 'step 3: 7 theme tiles');
 qad('.thb')[2].click();
 ok(qad('.thb.on')[0].getAttribute('data-th') === 'grape', 'theme tile selectable');
 ok(/grape/.test(D.doc.body.getAttribute('data-theme') || ''), 'theme preview applies live');
@@ -264,8 +264,8 @@ ok(!q('#todaysec').hidden, 'bell jumps to today');
 ok(q('#schedcard').classList.contains('flash'), 'schedule card flashes on bell tap');
 
 /* desktop rail (R2 sidebar) */
-ok(qa('#rail .rb').length === 6, 'rail has 6 buttons');
-ok(qa('#rail .rb svg').length === 6, 'rail buttons carry icons');
+ok(qa('#rail .rb').length === 7, 'rail has 7 buttons');
+ok(qa('#rail .rb svg').length === 7, 'rail buttons carry icons');
 q('#rail [data-ract=balance]').click();
 ok(!q('#balsec').hidden && q('#rail [data-ract=balance]').classList.contains('on'), 'rail switches tabs + active state');
 q('#rail [data-ract=today]').click();
@@ -355,7 +355,7 @@ const OB = mkdom({ habits: [], seeded: 1 });
   ok(onb && /assets\/logo-azzx1427\.png$/.test(onb.getAttribute('src')||''), 'oblogo src = assets/logo-azzx1427.png');
   ok(/\.oblogo\{display:block;width:92px;height:92px/.test(html), 'oblogo css squircle 92px');
   const sw = fs.readFileSync('/home/user/Azz_Habits/sw.js','utf8');
-  ok(/azzhabits-v17/.test(sw), 'service worker cache = azzhabits-v17');
+  ok(/azzhabits-v18/.test(sw), 'service worker cache = azzhabits-v18');
   const mf = fs.readFileSync('/home/user/Azz_Habits/manifest.webmanifest','utf8');
   ok(/"theme_color": "#f59e0b"/.test(mf), 'manifest theme_color = brand amber');
   ['icon-32.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','assets/logo-azzx1427.png'].forEach(f=>{
@@ -371,7 +371,7 @@ setTimeout(() => {
   const allErrs = A.errs.concat(B.errs, C.errs, D.errs, E2.errs, OB.errs);
   console.log('SMOKE FAILS:', fails.length ? fails : 'none');
   console.log('ERRORS:', allErrs.length ? allErrs : 'none');
-  process.exit(fails.length || allErrs.length ? 1 : 0);
+  process.exitCode = fails.length || allErrs.length ? 1 : 0;
 }, 150);
 
 /* ================= R · reset wave ================= */
@@ -406,5 +406,93 @@ R3.q('#setbtn').click();
 try { R3.q('#stwipe').click(); } catch (e) { /* jsdom has no navigation for reload */ }
 ok(R3.w.localStorage.getItem('azzhabits_v1') === null, 'erase-all removes the stored state');
 
+
+(async () => {
+/* ================= T · v18 tasks & sub-tasks ================= */
+const pad2 = n => String(n).padStart(2, "0");
+const NOW = new Date();
+const TODAY = NOW.getFullYear() + "-" + pad2(NOW.getMonth() + 1) + "-" + pad2(NOW.getDate());
+const tseed = {
+  habits: [H({ id: 'h1', nm: 'Fajr', days: [] })],
+  log: {}, cnt: {}, notif: {}, badges: {}, seeded: 1,
+  tasks: [{ id: 't1', ti: 'Physics chapter 4', note: 'prep for test', area: 'study', pri: 'high',
+            due: TODAY, done: '', cr: 1,
+            subs: [{ id: 's1', t: 'Read pages 1-10', d: false }, { id: 's2', t: 'Make notes', d: true }] }],
+  tdone: 0, sdone: 0
+};
+const T = mkdom(tseed);
+const tq = s2 => T.q(s2), tqa = s2 => T.qa(s2);
+if (T.doc.readyState !== 'complete') await new Promise(r => T.w.addEventListener('load', r));
+await new Promise(r => setTimeout(r, 250));
+T.w.confirm = () => true;
+
+tq('#tabtsk').click();
+await new Promise(r => setTimeout(r, 120));
+ok(T.doc.body.getAttribute('data-tab') === 'tasks', 'tasks tab activates');
+ok(tqa('#tskwrap .tcard').length === 1, 'task card renders');
+ok(/Physics chapter 4/.test(tq('#tskwrap').textContent), 'task title shown');
+ok(/1\/2 subs/.test(tq('#tskwrap').textContent), 'sub-task progress chip 1/2');
+ok(tq('#taskn').hidden === false && tq('#taskn').textContent === '1', 'tab badge shows due-today count');
+
+tq('#tskwrap [data-tact="exp"]').click();
+await new Promise(r => setTimeout(r, 60));
+ok(tq('#ts_t1').hidden === false, 'sub-task panel expands');
+ok(tqa('#ts_t1 .srow').length === 2, 'two sub-tasks listed');
+
+tq('#ts_t1 .srow[data-sid="s1"] .sck').click();
+await new Promise(r => setTimeout(r, 80));
+let st = JSON.parse(T.w.localStorage.getItem('azzhabits_v1'));
+ok(st.tasks[0].subs[0].d === true, 'sub-task ticks on');
+ok(st.sdone === 1, 'sub-task counter increments');
+
+const si = tq('#si_t1');
+si.value = 'Solve mock paper';
+si.dispatchEvent(new T.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+await new Promise(r => setTimeout(r, 80));
+st = JSON.parse(T.w.localStorage.getItem('azzhabits_v1'));
+ok(st.tasks[0].subs.length === 3 && st.tasks[0].subs[2].t === 'Solve mock paper', 'Enter adds a sub-task');
+
+tq('#tskwrap .tchk').click();
+await new Promise(r => setTimeout(r, 80));
+st = JSON.parse(T.w.localStorage.getItem('azzhabits_v1'));
+ok(st.tasks[0].done === TODAY, 'task completes with today stamp');
+ok(st.tdone === 1, 'task completion counter increments');
+ok(st.badges && st.badges.task1, 'Task Rookie badge earned');
+
+tq('#tskadd').click();
+await new Promise(r => setTimeout(r, 60));
+ok(T.q('#sheet').hidden === false, 'new-task sheet opens');
+T.q('#tk_ti').value = 'Chemistry revision';
+T.q('#tk_newsub').value = 'step one';
+T.q('#tk_addsub').click();
+T.q('#tk_save').click();
+await new Promise(r => setTimeout(r, 80));
+st = JSON.parse(T.w.localStorage.getItem('azzhabits_v1'));
+ok(st.tasks.length === 2, 'task saved from sheet');
+const nt = st.tasks.filter(x => x.ti === 'Chemistry revision')[0];
+ok(nt && nt.subs.length === 1 && nt.subs[0].t === 'step one', 'sheet sub-task persisted');
+ok(T.q('#sheet').hidden === true, 'sheet closes after save');
+
+const openId = st.tasks.filter(x => !x.done)[0].id;
+tq('#ts_' + openId + ' [data-tact="del"]').click();
+await new Promise(r => setTimeout(r, 80));
+st = JSON.parse(T.w.localStorage.getItem('azzhabits_v1'));
+ok(st.tasks.length === 1, 'delete removes the task (confirm stubbed true)');
+
+T.doc.body.dispatchEvent(new T.w.KeyboardEvent('keydown', { key: '1', bubbles: true }));
+await new Promise(r => setTimeout(r, 40));
+ok(T.doc.body.getAttribute('data-tab') === 'today', 'key 1 returns to today');
+T.doc.body.dispatchEvent(new T.w.KeyboardEvent('keydown', { key: '4', bubbles: true }));
+await new Promise(r => setTimeout(r, 40));
+ok(T.doc.body.getAttribute('data-tab') === 'tasks', 'key 4 jumps to tasks');
+
+const cssAll = tqa('style').map(x => x.textContent).join('\n');
+ok(/body\[data-theme=oled\]/.test(cssAll), 'OLED true-night theme present');
+ok(/content-visibility:auto/.test(cssAll), 'content-visibility perf hint on cards');
+ok(/#tsksec/.test(cssAll) && /\.tsubs/.test(cssAll), 'tasks surface css present');
+
 console.log('---');
-console.log('HABITS17 FAILS:', fails.length ? fails : 'none');
+console.log('HABITS18 FAILS:', fails.length ? fails : 'none');
+if (fails.length) process.exitCode = 1;
+  console.log('T-ERRS:', T.errs.length ? T.errs : 'none');
+})().catch(e => { console.log('T-SECTION ERROR:', e && e.stack || e); process.exitCode = 1; }).finally(() => process.exit(process.exitCode || 0));
