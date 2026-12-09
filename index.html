@@ -2016,7 +2016,12 @@ function openSettings(){
     seg("sthap","Haptics (vibration)",[["1","On"],["0","Off"]],S.hap)+
     seg("stfs","Text size",[["s","Small"],["m","Medium"],["l","Large"]],S.fs||"m")+
     seg("stmo","Animations",[["0","On"],["1","Off"]],S.mo)+
-    '<div class="hmleg">Desktop keys: / search · N new habit · 1 / 2 / 3 tabs · B badges</div>';
+    '<div class="hmleg">Desktop keys: / search · N new habit · 1 / 2 / 3 tabs · B badges</div>'+
+    '<div class="setrow" style="display:block;margin-top:18px"><div class="flbl">Data</div>'+
+    '<button class="fbtn" id="stfresh" type="button" style="width:100%;margin:4px 0 6px">Start fresh from today</button>'+
+    '<div class="hmleg" style="margin:0 0 10px">Keeps your habits, reminders and colours. Clears every check-in, count, streak, freeze and badge — tracking restarts from today. A backup file downloads first.</div>'+
+    '<button class="fbtn" id="stwipe" type="button" style="width:100%">Erase all data</button>'+
+    '<div class="hmleg" style="margin:6px 0 0">Deletes every habit and setting on this device and opens the setup wizard again. A backup file downloads first.</div></div>';
   function wire(id,fn){
     var el=$(id);if(!el)return;
     el.addEventListener("click",function(e){
@@ -2028,6 +2033,22 @@ function openSettings(){
   wire("sthap",function(v){S.hap=+v;if(S.hap)buzz(12);});
   wire("stfs",function(v){S.fs=v;applyPrefs();});
   wire("stmo",function(v){S.mo=+v;applyPrefs();});
+  var fb=$("stfresh");
+  if(fb)fb.onclick=function(){
+    if(!confirm("Start fresh from today?\n\nA backup file downloads first.\nHabits, reminders and colours stay.\nAll check-ins, counts, streaks, freezes and badges are cleared."))return;
+    backupNow();
+    var now=Date.now();
+    S.habits.forEach(function(h){h.days=[];h.pzs=[];h.cr=now;});
+    S.log={};S.cnt={};S.notif={};S.badges={};S.snz={};
+    save();render();checkBadges();openSettings();toast("Fresh start — tracking begins today");
+  };
+  var wb=$("stwipe");
+  if(wb)wb.onclick=function(){
+    if(!confirm("Erase ALL data on this device?\n\nA backup file downloads first.\nEvery habit and setting is deleted and the setup wizard opens again."))return;
+    backupNow();
+    try{localStorage.removeItem(KEY);}catch(e){}
+    location.reload();
+  };
   $("sheet").hidden=false;$("sheetbg").hidden=false;
 }
 function openBadges(){
@@ -2303,14 +2324,15 @@ $("hform").onsubmit=function(e){
 };
 
 /* ------- backup / csv / restore ------- */
-$("expbtn").onclick=function(){
+function backupNow(){
   var blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
   var a=document.createElement("a");
   a.download="azz-habits-backup-"+today()+".json";
   if(window.URL&&URL.createObjectURL)a.href=URL.createObjectURL(blob);
   else a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(S));
-  a.click();toast("Backup saved");
-};
+  a.click();
+}
+$("expbtn").onclick=function(){backupNow();toast("Backup saved");};
 $("csvbtn").onclick=function(){
   var rows=["date,habit,area,type,value"];
   var dates={};

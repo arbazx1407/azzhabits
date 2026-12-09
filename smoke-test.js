@@ -1,4 +1,4 @@
-/* Azz Habits v9 (onboarding + badges + empty states + motion) — jsdom smoke */
+/* Azz Habits v17 (start-fresh-from-today + erase-all, backup-first) — jsdom smoke */
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const html = fs.readFileSync('/home/user/Azz_Habits/index.html', 'utf8');
@@ -295,6 +295,7 @@ ok(doc.body.getAttribute('data-tab') === 'today', 'body carries active tab for b
 
 /* settings sheet */
 q('#setbtn').click();
+ok(!!q('#stfresh') && !!q('#stwipe'), 'settings shows the DATA zone buttons');
 ok(!q('#sheet').hidden && qa('#shbody .seg').length === 4, 'settings sheet with 4 preference segs');
 q('#stsnd [data-v="0"]').click();
 ok(JSON.parse(w.localStorage.getItem('azzhabits_v1')).snd === 0, 'sound pref persists off');
@@ -354,7 +355,7 @@ const OB = mkdom({ habits: [], seeded: 1 });
   ok(onb && /assets\/logo-azzx1427\.png$/.test(onb.getAttribute('src')||''), 'oblogo src = assets/logo-azzx1427.png');
   ok(/\.oblogo\{display:block;width:92px;height:92px/.test(html), 'oblogo css squircle 92px');
   const sw = fs.readFileSync('/home/user/Azz_Habits/sw.js','utf8');
-  ok(/azzhabits-v16/.test(sw), 'service worker cache = azzhabits-v16');
+  ok(/azzhabits-v17/.test(sw), 'service worker cache = azzhabits-v17');
   const mf = fs.readFileSync('/home/user/Azz_Habits/manifest.webmanifest','utf8');
   ok(/"theme_color": "#f59e0b"/.test(mf), 'manifest theme_color = brand amber');
   ['icon-32.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png','assets/logo-azzx1427.png'].forEach(f=>{
@@ -372,3 +373,38 @@ setTimeout(() => {
   console.log('ERRORS:', allErrs.length ? allErrs : 'none');
   process.exit(fails.length || allErrs.length ? 1 : 0);
 }, 150);
+
+/* ================= R · reset wave ================= */
+const seedState = {
+  habits: [H({ id: 'h1', nm: 'Fajr', days: ['2026-01-01', '2026-01-02'] }),
+           H({ id: 'h2', nm: 'Water', type: 'count', goal: 8, days: [] })],
+  log: { '2026-01-01': { h1: 1 } }, cnt: { '2026-01-02': { h2: 3 } },
+  notif: {}, badges: { streak3: '2026-01-03' }, snz: { k: '05:00' }, seeded: 1
+};
+
+const R1 = mkdom(seedState);
+R1.w.confirm = () => true;
+R1.q('#setbtn').click();
+R1.q('#stfresh').click();
+const after = JSON.parse(R1.w.localStorage.getItem('azzhabits_v1'));
+ok(after.habits.length === 2, 'fresh start keeps the habit list');
+ok(after.habits.every(h => h.days.length === 0 && (h.pzs || []).length === 0), 'fresh start clears every check-in');
+ok(Object.keys(after.log).length === 0 && Object.keys(after.cnt).length === 0, 'fresh start clears log + counts');
+ok(!after.badges.streak3 && Object.keys(after.snz || {}).length === 0, 'fresh start clears old badges + snoozes (baseline badges may re-earn)');
+ok(after.habits[0].cr > Date.now() - 60000, 'habit stamps reset to today');
+
+const R2 = mkdom(seedState);
+R2.w.confirm = () => false;
+R2.q('#setbtn').click();
+R2.q('#stfresh').click();
+const kept = JSON.parse(R2.w.localStorage.getItem('azzhabits_v1'));
+ok(kept.habits[0].days.length === 2 && Object.keys(kept.log).length === 1, 'cancelling leaves history untouched');
+
+const R3 = mkdom(seedState);
+R3.w.confirm = () => true;
+R3.q('#setbtn').click();
+try { R3.q('#stwipe').click(); } catch (e) { /* jsdom has no navigation for reload */ }
+ok(R3.w.localStorage.getItem('azzhabits_v1') === null, 'erase-all removes the stored state');
+
+console.log('---');
+console.log('HABITS17 FAILS:', fails.length ? fails : 'none');
